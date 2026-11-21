@@ -483,7 +483,7 @@
     "nativeApiRequired": "This needs the B2 native API (no S3_ENDPOINT override).",
     "jobNotFound": "The operation was lost (the server may have restarted).",
     "folderIntoItself": "A folder can’t be moved into itself.",
-    "deleteRoot": "Refusing to delete an empty key or the bucket root.",
+    "deleteRoot": "Can’t delete an empty key or the bucket root.",
     "invalidSize": "Invalid file size",
     "uploadFailed": "Upload failed ({status})",
     "uploadCors": "Network or CORS error. Allow uploads in the bucket’s CORS settings.",

@@ -80,7 +80,7 @@
     "high": "Yüksek",
     "density": "Yoğunluk",
     "default": "Varsayılan",
-    "compact": "Sıkı",
+    "compact": "Sıkışık",
     "deviceNote": "Bu ayarlar yalnızca bu cihazda saklanır."
   },
   "files": {
@@ -260,7 +260,7 @@
   "share": {
     "title": "Dosyayı paylaş",
     "publicUrl": "Herkese açık URL",
-    "publicNote": "CDN'in veya herkese açık bucket üzerinden sunulur. Dosya var olduğu sürece çalışır.",
+    "publicNote": "CDN veya herkese açık bucket üzerinden sunulur. Dosya var olduğu sürece çalışır.",
     "privateNote": "Bu bucket gizli ve yapılandırılmış bir CDN URL'si yok, bu yüzden kalıcı bağlantı yok. Bunun yerine imzalı bir bağlantı oluştur.",
     "signedLink": "İmzalı bağlantı",
     "signedNote": "Bağlantıya sahip olan herkes, süresi dolana kadar dosyayı indirebilir.",
@@ -337,7 +337,7 @@
       "one": "En üst düzeyde {count} öğe",
       "other": "En üst düzeyde {count} öğe"
     },
-    "breakdown": "Alan nereye gidiyor",
+    "breakdown": "Alanı ne kaplıyor",
     "oldWarning": "Eski sürümler ve gizli dosyalar {size} yer kaplıyor.",
     "addRule": "Yalnızca son sürümü tut",
     "byFolder": "Klasöre göre",
@@ -411,7 +411,7 @@
   },
   "lifecycle": {
     "title": "Yaşam döngüsü kuralları",
-    "text": "Dosyaları belirli bir gün sonra gizle, gizli veya eski sürümleri belirli bir gün sonra sil. Hiç uygulanmaması için alanı boş bırak.",
+    "text": "Dosyaları N gün sonra gizle, gizli veya eski sürümleri N gün sonra sil. Boş bırakılan alan hiç uygulanmaz.",
     "keepLatest": "Yalnızca son sürümü tut",
     "none": "Kural yok: her dosyanın her sürümü sonsuza kadar saklanır.",
     "prefix": "Dosya adı ön eki",
@@ -483,7 +483,7 @@
     "nativeApiRequired": "Bunun için B2 yerel API'si gerekir (S3_ENDPOINT geçersiz kılması olmadan).",
     "jobNotFound": "İşlem kayboldu (sunucu yeniden başlamış olabilir).",
     "folderIntoItself": "Bir klasör kendi içine taşınamaz.",
-    "deleteRoot": "Boş bir anahtar veya bucket kökü silinmeyecek.",
+    "deleteRoot": "Boş bir anahtar ya da bucket kökü silinemez.",
     "invalidSize": "Geçersiz dosya boyutu",
     "uploadFailed": "Yükleme başarısız oldu ({status})",
     "uploadCors": "Ağ veya CORS hatası. Bucket'ın CORS ayarlarında yüklemelere izin ver.",
