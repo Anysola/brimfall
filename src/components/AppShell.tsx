@@ -265,8 +265,8 @@ function NavContent({ error, onClose }: { error: string | null; onClose?: () => 
           </IconButton>
         </div>
         {buckets === null && (
-          <div className="flex h-14 items-center gap-3 ps-4 type-label-large text-muted">
-            <Spinner className="h-5 w-5" /> {t("common.loading")}
+          <div className="flex h-14 items-center ps-4">
+            <Spinner className="h-5 w-5" label={t("common.loading")} />
           </div>
         )}
         {error && <div className="mx-4 mb-2 rounded-xl bg-danger-soft px-3 py-2 type-body-small text-on-danger-soft">{error}</div>}

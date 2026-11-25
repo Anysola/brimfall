@@ -20,7 +20,7 @@
   "login": {
     "pageTitle": "Sign in · {app}",
     "title": "Sign in",
-    "subtitle": "to manage your storage with {app}",
+    "subtitle": "Manage your storage with {app}",
     "password": "Password",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
@@ -139,7 +139,7 @@
     },
     "rename": "Rename",
     "moveOrCopy": "Move or copy",
-    "details": "Details & versions",
+    "details": "Details and versions",
     "deleteN": {
       "one": "Delete {count} item",
       "other": "Delete {count} items"
@@ -301,7 +301,7 @@
     "audio": "Audio",
     "document": "Documents",
     "archive": "Archives",
-    "code": "Code & data",
+    "code": "Code and data",
     "font": "Fonts",
     "other": "Other"
   },
@@ -317,7 +317,7 @@
     "scanSlow": "Large buckets can take a few minutes.",
     "scannedAt": "Scanned {when}",
     "cached": "cached",
-    "costNote": "A rescan lists every object version (about one class C call per 1,000 versions).",
+    "costNote": "A rescan lists every object version (about one Class C call per 1,000 versions).",
     "truncated": "The scan stopped at 2,000,000 versions. These numbers are partial.",
     "totalBilled": "Total billed",
     "currentPlusOld": "Current files + old versions",
@@ -462,7 +462,7 @@
     "days": "Valid for (days)",
     "capabilities": "Capabilities",
     "presetRead": "Read only",
-    "presetReadWrite": "Read & write",
+    "presetReadWrite": "Read and write",
     "presetWrite": "Write only",
     "presetAll": "Everything",
     "create": "Create key",
