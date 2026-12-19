@@ -1,5 +1,6 @@
 import { handle, json } from "@/lib/api";
 import { getAuth } from "@/lib/b2";
+import { bunnyMode } from "@/lib/bunny";
 import { config, configProblems } from "@/lib/config";
 import { nativeApiAvailable } from "@/lib/s3";
 
@@ -12,6 +13,10 @@ export const GET = handle(async () => {
     defaultBucket: config.defaultBucket ?? null,
     native: nativeApiAvailable(),
   };
+  if (bunnyMode()) {
+    const first = Object.values(config.bunnyZones)[0];
+    return json({ ...base, provider: "bunny", s3Endpoint: first?.endpoint ?? null });
+  }
   if (!base.native) return json({ ...base, s3Endpoint: config.s3Endpoint ?? null });
   const auth = await getAuth();
   return json({

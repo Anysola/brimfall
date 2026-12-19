@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { body, handle, HttpError, json, requireBucket, requireString } from "@/lib/api";
 import { invalidateStats } from "@/lib/statsCache";
+import { bunnyMode } from "@/lib/bunny";
 import { abortMultipart, completeMultipart, createMultipart, presignParts, presignPut } from "@/lib/s3";
 
 export const dynamic = "force-dynamic";
@@ -32,7 +33,7 @@ export const POST = handle(async (req: NextRequest) => {
       const size = Number(b.size ?? 0);
       if (!Number.isFinite(size) || size < 0 || size > MAX_SIZE) throw new HttpError(400, "errors.invalidSize");
       const contentType = b.contentType || "application/octet-stream";
-      if (size <= SINGLE_LIMIT) {
+      if (bunnyMode() || size <= SINGLE_LIMIT) {
         return json({ mode: "single", url: await presignPut(bucket, key, contentType), contentType });
       }
       const partSize = Math.max(MIN_PART, Math.ceil(size / MAX_PARTS / (1024 * 1024)) * 1024 * 1024);

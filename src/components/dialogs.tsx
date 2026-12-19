@@ -426,7 +426,11 @@ export function ShareDialog({ bucket, file: fileIn, onClose }: { bucket: string;
           </div>
           {signed && (
             <div className="mt-4 animate-fade">
-              <CopyField label={t("share.signedLink")} value={signed.url} surface="dialog" />
+              <CopyField
+                label={t("share.signedLink")}
+                value={signed.url.startsWith("/") && typeof window !== "undefined" ? `${window.location.origin}${signed.url}` : signed.url}
+                surface="dialog"
+              />
               <p className="mt-2 px-4 type-body-small text-muted">{t("share.expires", { date: formatDate(signed.expiresAt) })}</p>
             </div>
           )}

@@ -21,12 +21,28 @@ import {
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { config } from "./config";
 import { B2Error, b2Configured, getAuth } from "./b2";
+import {
+  bunnyMode,
+  copyBunnyObject,
+  createBunnyFolder,
+  createSignedBunnyUrl,
+  deleteBunnyKeys,
+  headBunnyObject,
+  iterateBunnyObjects,
+  listBunnyBuckets,
+  listBunnyFolder,
+  moveBunnyKeys,
+  readBunnyText,
+} from "./bunny";
 
 let client: { s3: S3Client; endpoint: string } | null = null;
 
 function regionFromEndpoint(endpoint: string): string {
-  const m = endpoint.match(/s3\.([a-z0-9-]+)\.backblazeb2\.com/i);
-  return m ? m[1] : "us-east-1";
+  const b2 = endpoint.match(/s3\.([a-z0-9-]+)\.backblazeb2\.com/i);
+  if (b2) return b2[1];
+  const bunny = endpoint.match(/([a-z0-9-]+)-s3\.storage\.bunnycdn\.com/i);
+  if (bunny) return bunny[1];
+  return "us-east-1";
 }
 
 export async function getS3(): Promise<S3Client> {
@@ -65,7 +81,7 @@ export async function getS3(): Promise<S3Client> {
 }
 
 export function nativeApiAvailable(): boolean {
-  return b2Configured() && !config.s3Endpoint;
+  return b2Configured() && !config.s3Endpoint && !bunnyMode();
 }
 
 // ── Types ───────────────────────────────────────────────────────
@@ -100,12 +116,22 @@ function toFile(o: _Object, prefix: string): FileEntry {
 // ── Listing ─────────────────────────────────────────────────────
 
 export async function listS3Buckets(): Promise<string[]> {
+  if (bunnyMode()) return listBunnyBuckets();
   const s3 = await getS3();
-  const res = await s3.send(new ListBucketsCommand({}));
-  return (res.Buckets ?? []).map((b) => b.Name!).sort();
+  try {
+    const res = await s3.send(new ListBucketsCommand({}));
+    const names = (res.Buckets ?? []).map((b) => b.Name!).sort();
+    if (names.length === 0 && config.defaultBucket) return [config.defaultBucket];
+    return names;
+  } catch (e) {
+    // Zone-scoped S3 keys (e.g. Bunny S3) may reject ListBuckets while serving the configured bucket.
+    if (config.defaultBucket) return [config.defaultBucket];
+    throw e;
+  }
 }
 
 export async function listFolder(bucket: string, prefix: string, token?: string, pageSize = 1000) {
+  if (bunnyMode()) return listBunnyFolder(bucket, prefix);
   const s3 = await getS3();
   const res = await s3.send(
     new ListObjectsV2Command({
@@ -128,6 +154,10 @@ export async function listFolder(bucket: string, prefix: string, token?: string,
 }
 
 export async function* iterateObjects(bucket: string, prefix: string) {
+  if (bunnyMode()) {
+    yield* iterateBunnyObjects(bucket, prefix);
+    return;
+  }
   const s3 = await getS3();
   let token: string | undefined;
   do {
@@ -149,6 +179,7 @@ export interface VersionEntry {
 }
 
 export async function* iterateVersions(bucket: string, prefix: string): AsyncGenerator<VersionEntry> {
+  if (bunnyMode()) throw new Error("Versioning is not supported on Bunny Storage");
   const s3 = await getS3();
   let keyMarker: string | undefined;
   let versionMarker: string | undefined;
@@ -187,6 +218,7 @@ export async function* iterateVersions(bucket: string, prefix: string): AsyncGen
 }
 
 export async function listKeyVersions(bucket: string, key: string): Promise<VersionEntry[]> {
+  if (bunnyMode()) return [];
   const out: VersionEntry[] = [];
   for await (const v of iterateVersions(bucket, key)) if (v.key === key) out.push(v);
   return out.sort((a, b) => (b.lastModified ?? "").localeCompare(a.lastModified ?? ""));
@@ -226,12 +258,25 @@ async function deleteBatch(bucket: string, targets: DelTarget[]): Promise<string
  * permanent=false only hides the latest version.
  */
 export async function deleteKeys(bucket: string, keys: string[], permanent: boolean) {
+  if (bunnyMode()) return deleteBunnyKeys(bucket, keys);
   const targets: DelTarget[] = [];
   for (const key of keys) {
     const isFolder = key.endsWith("/");
     if (permanent) {
-      for await (const v of iterateVersions(bucket, key)) {
-        if (isFolder || v.key === key) targets.push({ Key: v.key, VersionId: v.versionId });
+      let count = 0;
+      try {
+        for await (const v of iterateVersions(bucket, key)) {
+          count++;
+          if (isFolder || v.key === key) targets.push({ Key: v.key, VersionId: v.versionId });
+        }
+      } catch (e) {
+        if (count > 0) throw e;
+        // Non-versioned S3 endpoints (e.g. Bunny S3) do not implement ListObjectVersions.
+        if (isFolder) {
+          for await (const o of iterateObjects(bucket, key)) targets.push({ Key: o.Key! });
+        } else {
+          targets.push({ Key: key });
+        }
       }
     } else if (isFolder) {
       for await (const o of iterateObjects(bucket, key)) targets.push({ Key: o.Key! });
@@ -244,6 +289,10 @@ export async function deleteKeys(bucket: string, keys: string[], permanent: bool
 }
 
 export async function deleteVersion(bucket: string, key: string, versionId: string) {
+  if (bunnyMode()) {
+    await deleteBunnyKeys(bucket, [key]);
+    return;
+  }
   const s3 = await getS3();
   await s3.send(new DeleteObjectCommand({ Bucket: bucket, Key: key, VersionId: versionId }));
 }
@@ -259,6 +308,10 @@ function copySource(bucket: string, key: string, versionId?: string) {
 }
 
 export async function copyObject(bucket: string, from: string, to: string, size?: number, versionId?: string) {
+  if (bunnyMode()) {
+    await copyBunnyObject(bucket, from, to);
+    return;
+  }
   const s3 = await getS3();
   if (size === undefined) {
     const head = await s3.send(new HeadObjectCommand({ Bucket: bucket, Key: from, VersionId: versionId }));
@@ -340,12 +393,13 @@ export async function moveKeys(
   keepSource: boolean,
   overwrite = false,
 ) {
+  if (bunnyMode()) return moveBunnyKeys(bucket, items, keepSource, overwrite);
   type Job = { item: string; from: string; to: string; size: number; versionId?: string };
   const jobs = new Map<string, Job>();
   const errors: string[] = [];
   // A move only deletes the source versions listed here, before anything was
   // copied, so files uploaded into the source while it runs are never lost.
-  const snapshot: { item: string; v: VersionEntry }[] = [];
+  const snapshot: { item: string; v?: VersionEntry; plainKey?: string }[] = [];
   const moving = items.filter((i) => i.from !== i.to);
 
   for (const { from, to } of moving) {
@@ -359,11 +413,27 @@ export async function moveKeys(
       } else jobs.set(from, { item: from, from, to, size: -1 });
       continue;
     }
-    for await (const v of iterateVersions(bucket, from)) {
-      if (!isFolder && v.key !== from) continue;
-      snapshot.push({ item: from, v });
-      if (v.isLatest && !v.deleteMarker)
-        jobs.set(v.key, { item: from, from: v.key, to: to + v.key.slice(from.length), size: v.size, versionId: v.versionId });
+    let versioned = 0;
+    try {
+      for await (const v of iterateVersions(bucket, from)) {
+        versioned++;
+        if (!isFolder && v.key !== from) continue;
+        snapshot.push({ item: from, v });
+        if (v.isLatest && !v.deleteMarker)
+          jobs.set(v.key, { item: from, from: v.key, to: to + v.key.slice(from.length), size: v.size, versionId: v.versionId });
+      }
+    } catch (e) {
+      if (versioned > 0) throw e;
+      // Non-versioned S3 fallback (e.g. Bunny S3).
+      if (isFolder) {
+        for await (const o of iterateObjects(bucket, from)) {
+          snapshot.push({ item: from, plainKey: o.Key! });
+          jobs.set(o.Key!, { item: from, from: o.Key!, to: to + o.Key!.slice(from.length), size: o.Size ?? 0 });
+        }
+      } else {
+        snapshot.push({ item: from, plainKey: from });
+        jobs.set(from, { item: from, from, to, size: -1 });
+      }
     }
     if (!isFolder && jobs.size === before) errors.push(`${from}: not found`);
   }
@@ -391,7 +461,15 @@ export async function moveKeys(
     // hidden (their old versions would stay billed).
     const seen = new Set<string>();
     const targets: DelTarget[] = [];
-    for (const { item, v } of snapshot) {
+    for (const entry of snapshot) {
+      if (entry.plainKey) {
+        if (!done.has(entry.plainKey) || seen.has(entry.plainKey)) continue;
+        seen.add(entry.plainKey);
+        targets.push({ Key: entry.plainKey });
+        continue;
+      }
+      const { item, v } = entry;
+      if (!v) continue;
       const hiddenOnly = !jobs.has(v.key);
       if (!done.has(v.key) && !(hiddenOnly && item.endsWith("/") && !failedItems.has(item))) continue;
       const id = `${v.key}\n${v.versionId}`;
@@ -407,12 +485,14 @@ export async function moveKeys(
 // ── Misc object ops ─────────────────────────────────────────────
 
 export async function createFolder(bucket: string, key: string) {
+  if (bunnyMode()) return createBunnyFolder(bucket, key);
   const s3 = await getS3();
   const k = key.endsWith("/") ? key : `${key}/`;
   await s3.send(new PutObjectCommand({ Bucket: bucket, Key: k, Body: "" }));
 }
 
 export async function headObject(bucket: string, key: string) {
+  if (bunnyMode()) return headBunnyObject(bucket, key);
   const s3 = await getS3();
   const h = await s3.send(new HeadObjectCommand({ Bucket: bucket, Key: key }));
   return {
@@ -428,6 +508,7 @@ export async function headObject(bucket: string, key: string) {
 }
 
 export async function readText(bucket: string, key: string, maxBytes: number) {
+  if (bunnyMode()) return readBunnyText(bucket, key, maxBytes);
   const s3 = await getS3();
   let res;
   try {
@@ -449,6 +530,9 @@ export async function presignGet(
   expiresIn: number,
   opts: { download?: boolean; versionId?: string } = {},
 ) {
+  if (bunnyMode()) {
+    return createSignedBunnyUrl({ method: "GET", bucket, key, expiresIn, download: opts.download });
+  }
   const s3 = await getS3();
   const name = key.split("/").pop() || "file";
   return getSignedUrl(
@@ -468,6 +552,9 @@ export async function presignGet(
 // ── Uploads (browser → B2 directly via presigned URLs) ──────────
 
 export async function presignPut(bucket: string, key: string, contentType: string) {
+  if (bunnyMode()) {
+    return createSignedBunnyUrl({ method: "PUT", bucket, key, expiresIn: 3600, contentType });
+  }
   const s3 = await getS3();
   return getSignedUrl(s3, new PutObjectCommand({ Bucket: bucket, Key: key, ContentType: contentType }), {
     expiresIn: 3600,
@@ -515,6 +602,7 @@ export async function abortMultipart(bucket: string, key: string, uploadId: stri
 }
 
 export async function listMultipartUploads(bucket: string) {
+  if (bunnyMode()) return [];
   const s3 = await getS3();
   const out: { key: string; uploadId: string; initiated: string | null }[] = [];
   let keyMarker: string | undefined;

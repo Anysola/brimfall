@@ -5,7 +5,7 @@
 <h1 align="center">Brimfall</h1>
 
 <p align="center">
-  A modern, self-hosted dashboard for Backblaze B2 and S3-compatible storage.<br>
+  A modern, self-hosted dashboard for Backblaze B2, Bunny Storage and S3-compatible storage.<br>
   Material 3 design · 30 languages · one container.
 </p>
 
@@ -15,7 +15,7 @@
   <sub><a href="docs/demo.mp4">Full-quality video (MP4)</a></sub>
 </p>
 
-Brimfall is a web dashboard for your object storage. Browse and manage files the way you would in a file manager, see what is taking up space (including the old versions you're still paying for), and change bucket settings without logging in to your provider's console. It's built for Backblaze B2 and also works as a file manager for any S3-compatible service.
+Brimfall is a web dashboard for your object storage. Browse and manage files the way you would in a file manager, see what is taking up space (including the old versions you're still paying for), and change bucket settings without logging in to your provider's console. It's built for Backblaze B2 and also works as a file manager for Bunny Storage and any S3-compatible service.
 
 ## Features
 
@@ -82,6 +82,7 @@ All configuration is done with environment variables. See [`.env.example`](.env.
 | `SESSION_TTL_HOURS` | | `168` | How long a sign-in lasts. |
 | `CLIENT_IP_HEADER` | | last `X-Forwarded-For` hop | Header with the real client IP for sign-in rate limiting (`cf-connecting-ip`, `x-real-ip`). |
 | `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE` | | none | Use any S3-compatible service instead of B2. *Replaces the B2 key. |
+| `BUNNY_STORAGE_ZONE`, `BUNNY_STORAGE_PASSWORD`, `BUNNY_STORAGE_REGION`, `BUNNY_STORAGE_ZONES` | | none | Use Bunny Storage (native Edge Storage API) instead of B2. *Replaces the B2 key. |
 
 ### Key permissions
 
@@ -92,6 +93,13 @@ All configuration is done with environment variables. See [`.env.example`](.env.
 | Application keys page | add `listKeys`, `writeKeys`, `deleteKeys` |
 
 The simplest setup is an application key with every capability ("Everything" on the keys page). Brimfall won't let you delete the key it runs on.
+
+### Bunny Storage
+
+Brimfall works with Bunny Storage in both native Edge Storage mode and Bunny's S3-compatible mode:
+
+- **Native Edge Storage (any Storage Zone):** set `BUNNY_STORAGE_ZONE`, `BUNNY_STORAGE_PASSWORD` (from *FTP & API Access* in the Bunny dashboard) and `BUNNY_STORAGE_REGION` (`de` for Falkenstein, or `uk`, `ny`, `la`, `sg`, `se`, `br`, `jh`, `syd`). To manage several zones at once, set `BUNNY_STORAGE_ZONES=zone1:de=pass1,zone2:ny=pass2`. Add `CDN_URLS=<zone>=https://<pull-zone>.b-cdn.net` to copy Pull Zone URLs. Because Bunny Edge Storage has no presigned URLs, uploads, previews and expiring share links stream through short-lived HMAC-signed URLs on Brimfall (`/api/bunny/object`) so your Storage Zone password never leaves the server; raise `client_max_body_size` in nginx if you upload large files in this mode.
+- **S3-compatible zones:** set `S3_ENDPOINT=https://<region>-s3.storage.bunnycdn.com`, `S3_ACCESS_KEY_ID=<zone>`, `S3_SECRET_ACCESS_KEY=<password>`, `DEFAULT_BUCKET=<zone>` and `S3_FORCE_PATH_STYLE=true`.
 
 ### Other S3-compatible storage
 

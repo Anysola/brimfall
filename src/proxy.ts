@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth";
 
-const PUBLIC = ["/login", "/api/auth/login", "/api/health", "/icon.svg", "/logo.svg"];
+const PUBLIC = ["/login", "/api/auth/login", "/api/health", "/api/bunny/object", "/icon.svg", "/logo.svg"];
 const SAFE_METHODS = ["GET", "HEAD", "OPTIONS"];
 
 /**
