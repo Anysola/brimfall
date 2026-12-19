@@ -290,6 +290,25 @@ try {
   });
   assert.equal(okPut.status, 200);
 
+  // Large single PUT (> Next's 10 MB proxy body cap) streams through intact.
+  const BIG = 12 * 1024 * 1024;
+  const bigInit = await (
+    await fetch(`${BASE}/api/upload`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: cookie, Origin: BASE },
+      body: JSON.stringify({ action: "init", bucket: ZONE, key: "big/blob.bin", size: BIG, contentType: "application/octet-stream" }),
+    })
+  ).json();
+  assert.equal(bigInit.mode, "single");
+  const bigPut = await fetch(`${BASE}${bigInit.url}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/octet-stream", Origin: BASE },
+    body: Buffer.alloc(BIG, 7),
+  });
+  assert.equal(bigPut.status, 200);
+  assert.equal(store.get("big/blob.bin")?.bytes.length, BIG);
+  store.delete("big/blob.bin");
+
   // 5. List, search, info & text preview
   const listed = await (
     await fetch(`${BASE}/api/objects?bucket=${ZONE}&prefix=${encodeURIComponent("docs/2026/")}`, {
@@ -328,6 +347,21 @@ try {
   assert.ok(dl.headers.get("content-security-policy")?.includes("sandbox"));
   assert.equal(dl.headers.get("x-content-type-options"), "nosniff");
   assert.ok(dl.headers.get("content-disposition")?.includes("hello.txt"));
+  assert.equal(dl.headers.get("x-frame-options"), "SAMEORIGIN");
+  assert.ok(dl.headers.get("content-security-policy")?.includes("frame-ancestors 'self'"));
+  const loginPage = await fetch(`${BASE}/login`);
+  assert.equal(loginPage.headers.get("x-frame-options"), "DENY");
+
+  // PDFs skip `sandbox` (browsers will not open their PDF viewer in a sandboxed document).
+  store.set("doc.pdf", { bytes: Buffer.from("%PDF-1.4\n"), ct: "application/pdf", mtime: bunnyNow() });
+  const pdfUrl = await (
+    await fetch(`${BASE}/api/objects/url?bucket=${ZONE}&key=doc.pdf&expires=60`, { headers: { Cookie: cookie } })
+  ).json();
+  const pdf = await fetch(`${BASE}${pdfUrl.url}`);
+  assert.equal(pdf.status, 200);
+  assert.equal(pdf.headers.get("content-security-policy"), "frame-ancestors 'self'");
+  assert.equal(pdf.headers.get("x-content-type-options"), "nosniff");
+  store.delete("doc.pdf");
 
   // 7. Copy, conflict check, move/rename, stats, delete
   const cpRes = await resolveDeferred(

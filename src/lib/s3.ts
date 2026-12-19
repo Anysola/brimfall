@@ -80,6 +80,20 @@ export async function getS3(): Promise<S3Client> {
   return s3;
 }
 
+/**
+ * True only when a custom S3 endpoint says it does not implement an operation
+ * (e.g. Bunny S3 has no ListObjectVersions). Any other error, and every error on
+ * B2, must propagate: falling back on a transient failure would turn a permanent
+ * delete into a hide marker on versioned storage.
+ */
+function unsupportedOnEndpoint(e: unknown): boolean {
+  if (!config.s3Endpoint || /backblazeb2\.com/i.test(config.s3Endpoint)) return false;
+  const err = e as { name?: string; Code?: string; $metadata?: { httpStatusCode?: number } };
+  const code = err.name ?? err.Code;
+  const status = err.$metadata?.httpStatusCode;
+  return code === "NotImplemented" || code === "MethodNotAllowed" || status === 501 || status === 405;
+}
+
 export function nativeApiAvailable(): boolean {
   return b2Configured() && !config.s3Endpoint && !bunnyMode();
 }
@@ -124,8 +138,10 @@ export async function listS3Buckets(): Promise<string[]> {
     if (names.length === 0 && config.defaultBucket) return [config.defaultBucket];
     return names;
   } catch (e) {
-    // Zone-scoped S3 keys (e.g. Bunny S3) may reject ListBuckets while serving the configured bucket.
-    if (config.defaultBucket) return [config.defaultBucket];
+    // Zone-scoped S3 keys (e.g. Bunny S3) may refuse ListBuckets while serving the configured bucket.
+    // Bad credentials (InvalidAccessKeyId, SignatureDoesNotMatch) still surface.
+    const name = (e as { name?: string }).name;
+    if (config.defaultBucket && (name === "AccessDenied" || unsupportedOnEndpoint(e))) return [config.defaultBucket];
     throw e;
   }
 }
@@ -270,7 +286,7 @@ export async function deleteKeys(bucket: string, keys: string[], permanent: bool
           if (isFolder || v.key === key) targets.push({ Key: v.key, VersionId: v.versionId });
         }
       } catch (e) {
-        if (count > 0) throw e;
+        if (count > 0 || !unsupportedOnEndpoint(e)) throw e;
         // Non-versioned S3 endpoints (e.g. Bunny S3) do not implement ListObjectVersions.
         if (isFolder) {
           for await (const o of iterateObjects(bucket, key)) targets.push({ Key: o.Key! });
@@ -423,7 +439,7 @@ export async function moveKeys(
           jobs.set(v.key, { item: from, from: v.key, to: to + v.key.slice(from.length), size: v.size, versionId: v.versionId });
       }
     } catch (e) {
-      if (versioned > 0) throw e;
+      if (versioned > 0 || !unsupportedOnEndpoint(e)) throw e;
       // Non-versioned S3 fallback (e.g. Bunny S3).
       if (isFolder) {
         for await (const o of iterateObjects(bucket, from)) {

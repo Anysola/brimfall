@@ -177,7 +177,11 @@ export async function listBunnyFolder(bucket: string, prefix: string) {
   return { folders, files, nextToken: null };
 }
 
-export async function* iterateBunnyObjects(bucket: string, prefix: string): AsyncGenerator<_Object> {
+export async function* iterateBunnyObjects(
+  bucket: string,
+  prefix: string,
+  opts: { markers?: boolean } = {},
+): AsyncGenerator<_Object> {
   const zone = getBunnyZone(bucket);
   let startDir = "";
   if (prefix) {
@@ -195,7 +199,7 @@ export async function* iterateBunnyObjects(bucket: string, prefix: string): Asyn
         if (sub.startsWith(prefix) || prefix.startsWith(sub)) queue.push(sub);
         continue;
       }
-      if (item.ObjectName === FOLDER_MARKER && (item.Length ?? 0) === 0) continue;
+      if (!opts.markers && item.ObjectName === FOLDER_MARKER && (item.Length ?? 0) === 0) continue;
       const fullKey = `${dir}${item.ObjectName}`;
       if (!fullKey.startsWith(prefix)) continue;
       yield {
@@ -345,21 +349,19 @@ export async function moveBunnyKeys(
   const jobs = new Map<string, Job>();
   const errors: string[] = [];
   const moving = items.filter((i) => i.from !== i.to);
+  const emptyFolders: { from: string; to: string }[] = [];
 
   for (const { from, to } of moving) {
     const isFolder = from.endsWith("/");
     if (isFolder && to.startsWith(from)) throw new Error("errors.folderIntoItself");
     if (isFolder) {
       let count = 0;
-      for await (const o of iterateBunnyObjects(bucket, from)) {
+      // Folder markers are copied too, so empty subfolders survive the move.
+      for await (const o of iterateBunnyObjects(bucket, from, { markers: true })) {
         count++;
         jobs.set(o.Key!, { item: from, from: o.Key!, to: to + o.Key!.slice(from.length) });
       }
-      if (count === 0) {
-        // Empty folder move/copy: create destination folder marker.
-        await createBunnyFolder(bucket, to);
-        if (!keepSource) await deleteBunnyKeys(bucket, [from]);
-      }
+      if (count === 0) emptyFolders.push({ from, to });
     } else {
       jobs.set(from, { item: from, from, to });
     }
@@ -385,6 +387,15 @@ export async function moveBunnyKeys(
     }
   }
 
+  for (const { from, to } of emptyFolders) {
+    try {
+      await createBunnyFolder(bucket, to);
+      if (!keepSource) errors.push(...(await deleteBunnyKeys(bucket, [from])).errors);
+    } catch (e) {
+      errors.push(`${from}: ${(e as Error).message}`);
+    }
+  }
+
   const done = new Set<string>();
   const failedItems = new Set<string>();
   await pool([...jobs.values()], 6, async (j) => {
@@ -406,8 +417,10 @@ export async function moveBunnyKeys(
     errors.push(...del.errors);
     for (const { from } of moving) {
       if (!from.endsWith("/") || failedItems.has(from)) continue;
+      // Bunny's folder DELETE is recursive, so it only runs once nothing is left
+      // (a file uploaded between this listing and the DELETE is the remaining gap).
       let left = false;
-      for await (const _ of iterateBunnyObjects(bucket, from)) {
+      for await (const _ of iterateBunnyObjects(bucket, from, { markers: true })) {
         left = true;
         break;
       }
@@ -418,5 +431,6 @@ export async function moveBunnyKeys(
     }
   }
 
-  return { copied: done.size, errors, conflicts: [] as string[], conflictCount: 0 };
+  const copied = [...done].filter((k) => !k.endsWith(`/${FOLDER_MARKER}`) && k !== FOLDER_MARKER).length;
+  return { copied, errors, conflicts: [] as string[], conflictCount: 0 };
 }

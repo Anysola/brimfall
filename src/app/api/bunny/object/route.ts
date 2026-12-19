@@ -1,12 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { invalidateStats } from "@/lib/statsCache";
 import { bunnyMode, bunnyStorageUrl, getBunnyZone, verifySignedBunnyUrl } from "@/lib/bunny";
+import { crossSite } from "@/lib/csrf";
 
 export const dynamic = "force-dynamic";
 
+// This route is outside src/proxy.ts (so upload bodies stream instead of being
+// buffered); the signature is its only authorization, and PUT does its own CSRF check.
+//
 // Sandbox any rendered file so an uploaded HTML/SVG opened via a signed link
-// cannot execute scripts on Brimfall's origin.
-const SANDBOX_CSP = "sandbox; default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'";
+// cannot execute scripts on Brimfall's origin. PDFs skip `sandbox` because
+// browsers refuse to open their PDF viewer in a sandboxed document; with nosniff
+// a PDF response is only ever handed to the PDF viewer, never parsed as HTML.
+// frame-ancestors 'self' lets Brimfall's preview dialog embed the file.
+const SANDBOX_CSP =
+  "sandbox; default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'self'";
+const PDF_CSP = "frame-ancestors 'self'";
 
 function checkSigned(req: NextRequest, method: "GET" | "PUT") {
   if (!bunnyMode()) return null;
@@ -46,7 +55,8 @@ async function handleRead(req: NextRequest, headOnly: boolean) {
     const v = upstream.headers.get(h);
     if (v) headers.set(h, v);
   }
-  headers.set("Content-Security-Policy", SANDBOX_CSP);
+  const isPdf = (headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase() === "application/pdf";
+  headers.set("Content-Security-Policy", isPdf ? PDF_CSP : SANDBOX_CSP);
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Cache-Control", "private, max-age=60");
   if (auth.download) {
@@ -69,6 +79,7 @@ export async function HEAD(req: NextRequest) {
 }
 
 export async function PUT(req: NextRequest) {
+  if (crossSite(req)) return NextResponse.json({ error: "Cross-site request blocked" }, { status: 403 });
   const auth = checkSigned(req, "PUT");
   if (!auth) return NextResponse.json({ error: "Invalid or expired upload URL" }, { status: 403 });
 

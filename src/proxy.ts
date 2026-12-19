@@ -1,27 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth";
+import { crossSite } from "@/lib/csrf";
 
-const PUBLIC = ["/login", "/api/auth/login", "/api/health", "/api/bunny/object", "/icon.svg", "/logo.svg"];
-const SAFE_METHODS = ["GET", "HEAD", "OPTIONS"];
-
-/**
- * CSRF guard for state-changing requests. SameSite=Lax does not stop same-site
- * origins (e.g. HTML served from cdn.<your-domain>), so only same-origin requests pass.
- */
-function crossSite(req: NextRequest): boolean {
-  if (SAFE_METHODS.includes(req.method)) return false;
-  const site = req.headers.get("sec-fetch-site");
-  if (site) return site !== "same-origin";
-  // Older browsers: compare Origin with the host the browser used.
-  const origin = req.headers.get("origin");
-  if (!origin) return false; // not a browser request
-  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
-  try {
-    return new URL(origin).host !== host;
-  } catch {
-    return true;
-  }
-}
+const PUBLIC = ["/login", "/api/auth/login", "/api/health", "/icon.svg", "/logo.svg"];
 
 export function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
@@ -39,6 +20,9 @@ export function proxy(req: NextRequest) {
   return NextResponse.redirect(url);
 }
 
+// /api/bunny/object is left out: running the proxy would make Next buffer the
+// request body (10 MB cap) before the route sees it. The route checks its own
+// signature and CSRF (src/lib/csrf.ts).
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/bunny/object$).*)"],
 };
