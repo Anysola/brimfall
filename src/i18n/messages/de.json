@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Anmelden · {app}",
     "title": "Anmelden",
-    "subtitle": "um deinen Speicher mit {app} zu verwalten",
     "password": "Passwort",
     "showPassword": "Passwort anzeigen",
     "hidePassword": "Passwort verbergen",
@@ -70,7 +69,6 @@
       "gray": "Grau"
     },
     "style": "Stil",
-    "styleHint": "Wie stark die gewählte Farbe die Oberfläche einfärbt.",
     "tonal": "Ausgewogen",
     "vibrant": "Kräftig",
     "fidelity": "Originalgetreu",
@@ -80,8 +78,7 @@
     "high": "Hoch",
     "density": "Dichte",
     "default": "Standard",
-    "compact": "Kompakt",
-    "deviceNote": "Diese Einstellungen werden nur auf diesem Gerät gespeichert."
+    "compact": "Kompakt"
   },
   "files": {
     "title": "Dateien",
@@ -169,7 +166,6 @@
     },
     "pathCopied": "Pfad kopiert",
     "emptyTitle": "Dieser Ordner ist leer",
-    "emptyText": "Dateien hier ablegen oder „Hochladen“ verwenden.",
     "noMatches": "Keine Treffer für „{query}“",
     "noMatchesHint": "Die Suche durchsucht Dateinamen im aktuellen Ordner.",
     "loadMore": "Mehr laden",
@@ -204,13 +200,11 @@
     "previous": "Vorherige Datei",
     "next": "Nächste Datei",
     "noPreview": "Keine Vorschau für diesen Dateityp",
-    "noPreviewHint": "Lade sie herunter oder öffne die Details.",
     "truncated": "(die ersten 256 KB werden angezeigt)"
   },
   "newFolder": {
     "name": "Ordnername",
-    "placeholder": "bilder oder verschachtelter/pfad",
-    "hint": "Der Speicher kennt keine echten Ordner: Dabei wird eine leere Markierung „{name}/“ erstellt."
+    "placeholder": "bilder oder verschachtelter/pfad"
   },
   "rename": {
     "fileTitle": "Datei umbenennen",
@@ -365,9 +359,7 @@
     "private": "Privat",
     "noCdn": "Keine CDN-URL",
     "emptyTitle": "Noch keine Buckets",
-    "emptyText": "Erstelle einen, um Dateien hochzuladen.",
     "s3Only": "Bucket-Einstellungen und Schlüssel benötigen die native B2-API. Sie sind deaktiviert, solange ein S3-Endpunkt überschrieben ist.",
-    "globalNames": "Bucket-Namen sind beim gesamten Anbieter eindeutig.",
     "name": "Bucket-Name",
     "nameRules": "6–50 Zeichen: Buchstaben, Ziffern und Bindestriche.",
     "visibility": "Sichtbarkeit",
@@ -377,7 +369,6 @@
     "title": "Bucket-Einstellungen",
     "needsNative": "Bucket-Einstellungen verwenden die native B2-API. Entferne die S3_ENDPOINT-Überschreibung, um sie zu aktivieren.",
     "visibility": "Sichtbarkeit",
-    "visibilityText": "Öffentliche Buckets liefern Dateien an alle aus, die die URL kennen. Private benötigen signierte Links.",
     "publicBucket": "Öffentlicher Bucket",
     "publicOn": "Dateien können von allen mit der URL heruntergeladen werden.",
     "publicOff": "Dateien sind nur über signierte Links erreichbar.",
@@ -398,7 +389,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Uploads gehen direkt von deinem Browser zum Speicher, daher muss der Bucket die Adresse dieser App zulassen.",
     "allowed": "Uploads von {origin} sind zugelassen.",
     "notAllowed": "Uploads von {origin} sind noch nicht zugelassen.",
     "allow": "Uploads von hier zulassen",
@@ -411,7 +401,6 @@
   },
   "lifecycle": {
     "title": "Lebenszyklusregeln",
-    "text": "Dateien nach einer Anzahl von Tagen ausblenden und ausgeblendete oder alte Versionen nach einer Anzahl von Tagen löschen. Feld leer lassen für „nie“.",
     "keepLatest": "Nur die letzte Version behalten",
     "none": "Keine Regeln: Jede Version jeder Datei wird für immer behalten.",
     "prefix": "Dateinamenpräfix",
@@ -442,7 +431,6 @@
   },
   "keys": {
     "title": "Anwendungsschlüssel",
-    "subtitle": "Schlüssel für Apps und Skripte. Ein Geheimnis wird nur einmal angezeigt, direkt nach dem Erstellen.",
     "new": "Neuer Schlüssel",
     "thisApp": "Von dieser App verwendet",
     "allCapabilities": "Alle Berechtigungen",

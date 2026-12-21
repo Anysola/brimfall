@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Connexion · {app}",
     "title": "Connexion",
-    "subtitle": "pour gérer votre stockage avec {app}",
     "password": "Mot de passe",
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe",
@@ -70,7 +69,6 @@
       "gray": "Gris"
     },
     "style": "Style",
-    "styleHint": "Intensité avec laquelle la couleur choisie teinte l’interface.",
     "tonal": "Tonal",
     "vibrant": "Éclatant",
     "fidelity": "Fidèle",
@@ -80,8 +78,7 @@
     "high": "Élevé",
     "density": "Densité",
     "default": "Par défaut",
-    "compact": "Compacte",
-    "deviceNote": "Ces paramètres sont enregistrés sur cet appareil uniquement."
+    "compact": "Compacte"
   },
   "files": {
     "title": "Fichiers",
@@ -179,7 +176,6 @@
     },
     "pathCopied": "Chemin copié",
     "emptyTitle": "Ce dossier est vide",
-    "emptyText": "Déposez des fichiers ici ou utilisez Importer.",
     "noMatches": "Aucun résultat pour « {query} »",
     "noMatchesHint": "La recherche porte sur les noms de fichiers du dossier actuel.",
     "loadMore": "Charger plus",
@@ -217,13 +213,11 @@
     "previous": "Fichier précédent",
     "next": "Fichier suivant",
     "noPreview": "Aucun aperçu pour ce type de fichier",
-    "noPreviewHint": "Téléchargez-le ou ouvrez ses détails.",
     "truncated": "(affichage des 256 premiers Ko)"
   },
   "newFolder": {
     "name": "Nom du dossier",
-    "placeholder": "images ou chemin/imbriqué",
-    "hint": "Le stockage n’a pas de vrais dossiers : cela crée un marqueur vide « {name}/ »."
+    "placeholder": "images ou chemin/imbriqué"
   },
   "rename": {
     "fileTitle": "Renommer le fichier",
@@ -391,9 +385,7 @@
     "private": "Privé",
     "noCdn": "Aucune URL de CDN",
     "emptyTitle": "Aucun bucket pour l’instant",
-    "emptyText": "Créez-en un pour commencer à importer des fichiers.",
     "s3Only": "Les paramètres des buckets et les clés nécessitent l’API native B2. Ils sont désactivés tant qu’un point de terminaison S3 personnalisé est défini.",
-    "globalNames": "Les noms de bucket sont uniques à l’échelle du fournisseur.",
     "name": "Nom du bucket",
     "nameRules": "6 à 50 caractères : lettres, chiffres et tirets.",
     "visibility": "Visibilité",
@@ -403,7 +395,6 @@
     "title": "Paramètres du bucket",
     "needsNative": "Les paramètres du bucket utilisent l’API native B2. Supprimez S3_ENDPOINT pour les activer.",
     "visibility": "Visibilité",
-    "visibilityText": "Les buckets publics servent les fichiers à toute personne disposant de l’URL. Les buckets privés nécessitent des liens signés.",
     "publicBucket": "Bucket public",
     "publicOn": "Toute personne disposant de l’URL peut télécharger les fichiers.",
     "publicOff": "Les fichiers ne sont accessibles que via des liens signés.",
@@ -424,7 +415,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Les importations passent directement de votre navigateur au stockage : le bucket doit donc autoriser l’adresse de cette application.",
     "allowed": "Les importations sont autorisées depuis {origin}.",
     "notAllowed": "Les importations depuis {origin} ne sont pas encore autorisées.",
     "allow": "Autoriser les importations depuis ici",
@@ -437,7 +427,6 @@
   },
   "lifecycle": {
     "title": "Règles de cycle de vie",
-    "text": "Masquez les fichiers après un certain nombre de jours et supprimez les versions masquées ou anciennes après un certain nombre de jours. Laissez un champ vide pour « jamais ».",
     "keepLatest": "Ne garder que la dernière version",
     "none": "Aucune règle : toutes les versions de tous les fichiers sont conservées indéfiniment.",
     "prefix": "Préfixe du nom de fichier",
@@ -470,7 +459,6 @@
   },
   "keys": {
     "title": "Clés d’application",
-    "subtitle": "Clés pour les applications et les scripts. Le secret n’est affiché qu’une seule fois, juste après sa création.",
     "new": "Nouvelle clé",
     "thisApp": "Utilisée par cette application",
     "allCapabilities": "Toutes les autorisations",

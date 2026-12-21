@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Logg på · {app}",
     "title": "Logg på",
-    "subtitle": "for å administrere lagringen din med {app}",
     "password": "Passord",
     "showPassword": "Vis passord",
     "hidePassword": "Skjul passord",
@@ -70,7 +69,6 @@
       "gray": "Grå"
     },
     "style": "Stil",
-    "styleHint": "Hvor sterkt den valgte fargen farger grensesnittet.",
     "tonal": "Balansert",
     "vibrant": "Livlig",
     "fidelity": "Tro mot fargen",
@@ -80,8 +78,7 @@
     "high": "Høy",
     "density": "Tetthet",
     "default": "Standard",
-    "compact": "Kompakt",
-    "deviceNote": "Disse innstillingene lagres bare på denne enheten."
+    "compact": "Kompakt"
   },
   "files": {
     "title": "Filer",
@@ -169,7 +166,6 @@
     },
     "pathCopied": "Banen er kopiert",
     "emptyTitle": "Denne mappen er tom",
-    "emptyText": "Slipp filer her, eller bruk Last opp.",
     "noMatches": "Ingen treff for «{query}»",
     "noMatchesHint": "Søket ser på filnavn i den gjeldende mappen.",
     "loadMore": "Last inn flere",
@@ -204,13 +200,11 @@
     "previous": "Forrige fil",
     "next": "Neste fil",
     "noPreview": "Ingen forhåndsvisning for denne filtypen",
-    "noPreviewHint": "Last den ned eller åpne detaljene.",
     "truncated": "(viser de første 256 KB)"
   },
   "newFolder": {
     "name": "Mappenavn",
-    "placeholder": "bilder eller nestet/bane",
-    "hint": "Lagringen har ingen ekte mapper: dette oppretter en tom «{name}/»-markør."
+    "placeholder": "bilder eller nestet/bane"
   },
   "rename": {
     "fileTitle": "Gi filen nytt navn",
@@ -365,9 +359,7 @@
     "private": "Privat",
     "noCdn": "Ingen CDN-URL",
     "emptyTitle": "Ingen bucketer ennå",
-    "emptyText": "Opprett en for å begynne å laste opp filer.",
     "s3Only": "Bucketinnstillinger og nøkler krever det native B2 API-et. De er slått av så lenge en S3-endepunktoverstyring er satt.",
-    "globalNames": "Bucketnavn er unike hos hele leverandøren.",
     "name": "Bucketnavn",
     "nameRules": "6–50 tegn: bokstaver, sifre og bindestreker.",
     "visibility": "Synlighet",
@@ -377,7 +369,6 @@
     "title": "Bucketinnstillinger",
     "needsNative": "Bucketinnstillinger bruker det native B2 API-et. Fjern S3_ENDPOINT-overstyringen for å slå dem på.",
     "visibility": "Synlighet",
-    "visibilityText": "Offentlige bucketer leverer filer til alle som har URL-en. Private krever signerte lenker.",
     "publicBucket": "Offentlig bucket",
     "publicOn": "Filene kan lastes ned av alle med URL-en.",
     "publicOff": "Filene er bare tilgjengelige via signerte lenker.",
@@ -398,7 +389,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Opplastinger går direkte fra nettleseren til lagringen, så bucketen må tillate adressen til denne appen.",
     "allowed": "Opplastinger er tillatt fra {origin}.",
     "notAllowed": "Opplastinger fra {origin} er ikke tillatt ennå.",
     "allow": "Tillat opplastinger herfra",
@@ -411,7 +401,6 @@
   },
   "lifecycle": {
     "title": "Livssyklusregler",
-    "text": "Skjul filer etter et antall dager, og slett skjulte eller gamle versjoner etter et antall dager. La et felt stå tomt for aldri.",
     "keepLatest": "Behold bare siste versjon",
     "none": "Ingen regler: alle versjoner av alle filer beholdes for alltid.",
     "prefix": "Prefiks for filnavn",
@@ -442,7 +431,6 @@
   },
   "keys": {
     "title": "Applikasjonsnøkler",
-    "subtitle": "Nøkler for apper og skript. En hemmelighet vises bare én gang, rett etter at den er opprettet.",
     "new": "Ny nøkkel",
     "thisApp": "Brukes av denne appen",
     "allCapabilities": "Alle rettigheter",

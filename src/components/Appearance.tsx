@@ -135,8 +135,7 @@ export function AppearanceDialog({ open, onClose }: { open: boolean; onClose: ()
         </section>
 
         <section>
-          <h3 className="mb-1 type-title-small text-muted">{t("appearance.style")}</h3>
-          <p className="mb-3 type-body-small text-muted">{t("appearance.styleHint")}</p>
+          <h3 className="mb-3 type-title-small text-muted">{t("appearance.style")}</h3>
           <Segmented<Variant>
             label={t("appearance.style")}
             value={a.variant}
@@ -175,7 +174,6 @@ export function AppearanceDialog({ open, onClose }: { open: boolean; onClose: ()
             ]}
           />
         </section>
-        <p className="pb-2 type-body-small text-muted">{t("appearance.deviceNote")}</p>
       </div>
     </Modal>
   );

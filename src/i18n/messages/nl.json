@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Inloggen · {app}",
     "title": "Inloggen",
-    "subtitle": "om je opslag te beheren met {app}",
     "password": "Wachtwoord",
     "showPassword": "Wachtwoord tonen",
     "hidePassword": "Wachtwoord verbergen",
@@ -70,7 +69,6 @@
       "gray": "Grijs"
     },
     "style": "Stijl",
-    "styleHint": "Hoe sterk de gekozen kleur de interface kleurt.",
     "tonal": "Gebalanceerd",
     "vibrant": "Levendig",
     "fidelity": "Getrouw",
@@ -80,8 +78,7 @@
     "high": "Hoog",
     "density": "Dichtheid",
     "default": "Standaard",
-    "compact": "Compact",
-    "deviceNote": "Deze instellingen worden alleen op dit apparaat opgeslagen."
+    "compact": "Compact"
   },
   "files": {
     "title": "Bestanden",
@@ -169,7 +166,6 @@
     },
     "pathCopied": "Pad gekopieerd",
     "emptyTitle": "Deze map is leeg",
-    "emptyText": "Sleep bestanden hierheen of gebruik Uploaden.",
     "noMatches": "Niets gevonden voor “{query}”",
     "noMatchesHint": "Er wordt gezocht in bestandsnamen in de huidige map.",
     "loadMore": "Meer laden",
@@ -204,13 +200,11 @@
     "previous": "Vorig bestand",
     "next": "Volgend bestand",
     "noPreview": "Geen voorbeeld voor dit bestandstype",
-    "noPreviewHint": "Download het of open de details.",
     "truncated": "(de eerste 256 KB worden getoond)"
   },
   "newFolder": {
     "name": "Mapnaam",
-    "placeholder": "afbeeldingen of genest/pad",
-    "hint": "Opslag kent geen echte mappen: dit maakt een lege markering “{name}/”."
+    "placeholder": "afbeeldingen of genest/pad"
   },
   "rename": {
     "fileTitle": "Naam van bestand wijzigen",
@@ -365,9 +359,7 @@
     "private": "Privé",
     "noCdn": "Geen CDN-URL",
     "emptyTitle": "Nog geen buckets",
-    "emptyText": "Maak er een om bestanden te uploaden.",
     "s3Only": "Bucketinstellingen en sleutels vereisen de native B2 API. Ze zijn uitgeschakeld zolang er een S3-endpoint is ingesteld.",
-    "globalNames": "Bucketnamen zijn uniek bij de hele provider.",
     "name": "Bucketnaam",
     "nameRules": "6–50 tekens: letters, cijfers en streepjes.",
     "visibility": "Zichtbaarheid",
@@ -377,7 +369,6 @@
     "title": "Bucketinstellingen",
     "needsNative": "Bucketinstellingen gebruiken de native B2 API. Verwijder de S3_ENDPOINT-instelling om ze in te schakelen.",
     "visibility": "Zichtbaarheid",
-    "visibilityText": "Openbare buckets leveren bestanden aan iedereen met de URL. Privébuckets vereisen ondertekende links.",
     "publicBucket": "Openbare bucket",
     "publicOn": "Bestanden kunnen worden gedownload door iedereen met de URL.",
     "publicOff": "Bestanden zijn alleen bereikbaar via ondertekende links.",
@@ -398,7 +389,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Uploads gaan rechtstreeks van je browser naar de opslag, dus de bucket moet het adres van deze app toestaan.",
     "allowed": "Uploads zijn toegestaan vanaf {origin}.",
     "notAllowed": "Uploads vanaf {origin} zijn nog niet toegestaan.",
     "allow": "Uploads vanaf hier toestaan",
@@ -411,7 +401,6 @@
   },
   "lifecycle": {
     "title": "Levenscyclusregels",
-    "text": "Verberg bestanden na een aantal dagen en verwijder verborgen of oude versies na een aantal dagen. Laat een veld leeg voor nooit.",
     "keepLatest": "Alleen de laatste versie bewaren",
     "none": "Geen regels: elke versie van elk bestand wordt voor altijd bewaard.",
     "prefix": "Voorvoegsel bestandsnaam",
@@ -442,7 +431,6 @@
   },
   "keys": {
     "title": "Applicatiesleutels",
-    "subtitle": "Sleutels voor apps en scripts. Een geheim wordt maar één keer getoond, direct na het maken.",
     "new": "Nieuwe sleutel",
     "thisApp": "Gebruikt door deze app",
     "allCapabilities": "Alle rechten",

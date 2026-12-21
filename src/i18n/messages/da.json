@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Log ind · {app}",
     "title": "Log ind",
-    "subtitle": "for at administrere dit lager med {app}",
     "password": "Adgangskode",
     "showPassword": "Vis adgangskode",
     "hidePassword": "Skjul adgangskode",
@@ -70,7 +69,6 @@
       "gray": "Grå"
     },
     "style": "Stil",
-    "styleHint": "Hvor kraftigt den valgte farve farver brugerfladen.",
     "tonal": "Afbalanceret",
     "vibrant": "Livlig",
     "fidelity": "Tro mod farven",
@@ -80,8 +78,7 @@
     "high": "Høj",
     "density": "Tæthed",
     "default": "Standard",
-    "compact": "Kompakt",
-    "deviceNote": "Disse indstillinger gemmes kun på denne enhed."
+    "compact": "Kompakt"
   },
   "files": {
     "title": "Filer",
@@ -169,7 +166,6 @@
     },
     "pathCopied": "Sti kopieret",
     "emptyTitle": "Denne mappe er tom",
-    "emptyText": "Slip filer her, eller brug Upload.",
     "noMatches": "Intet matcher »{query}«",
     "noMatchesHint": "Søgningen ser på filnavne i den aktuelle mappe.",
     "loadMore": "Indlæs flere",
@@ -204,13 +200,11 @@
     "previous": "Forrige fil",
     "next": "Næste fil",
     "noPreview": "Ingen forhåndsvisning for denne filtype",
-    "noPreviewHint": "Download den, eller åbn dens detaljer.",
     "truncated": "(viser de første 256 KB)"
   },
   "newFolder": {
     "name": "Mappenavn",
-    "placeholder": "billeder eller indlejret/sti",
-    "hint": "Lageret har ingen rigtige mapper: dette opretter en tom »{name}/«-markør."
+    "placeholder": "billeder eller indlejret/sti"
   },
   "rename": {
     "fileTitle": "Omdøb fil",
@@ -365,9 +359,7 @@
     "private": "Privat",
     "noCdn": "Ingen CDN-URL",
     "emptyTitle": "Ingen buckets endnu",
-    "emptyText": "Opret en for at begynde at uploade filer.",
     "s3Only": "Bucketindstillinger og nøgler kræver B2's native API. De er slået fra, mens et S3-endpoint er tilsidesat.",
-    "globalNames": "Bucketnavne er unikke hos hele udbyderen.",
     "name": "Bucketnavn",
     "nameRules": "6–50 tegn: bogstaver, cifre og bindestreger.",
     "visibility": "Synlighed",
@@ -377,7 +369,6 @@
     "title": "Bucketindstillinger",
     "needsNative": "Bucketindstillinger bruger B2's native API. Fjern tilsidesættelsen af S3_ENDPOINT for at slå dem til.",
     "visibility": "Synlighed",
-    "visibilityText": "Offentlige buckets leverer filer til alle, der har URL'en. Private kræver signerede links.",
     "publicBucket": "Offentlig bucket",
     "publicOn": "Filer kan downloades af alle med URL'en.",
     "publicOff": "Filer kan kun nås via signerede links.",
@@ -398,7 +389,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Uploads går direkte fra din browser til lageret, så bucketen skal tillade denne apps adresse.",
     "allowed": "Uploads er tilladt fra {origin}.",
     "notAllowed": "Uploads fra {origin} er ikke tilladt endnu.",
     "allow": "Tillad uploads herfra",
@@ -411,7 +401,6 @@
   },
   "lifecycle": {
     "title": "Livscyklusregler",
-    "text": "Skjul filer efter et antal dage, og slet skjulte eller gamle versioner efter et antal dage. Lad et felt være tomt for aldrig.",
     "keepLatest": "Behold kun den seneste version",
     "none": "Ingen regler: alle versioner af alle filer gemmes for altid.",
     "prefix": "Præfiks for filnavn",
@@ -442,7 +431,6 @@
   },
   "keys": {
     "title": "Programnøgler",
-    "subtitle": "Nøgler til apps og scripts. En hemmelighed vises kun én gang, lige efter den er oprettet.",
     "new": "Ny nøgle",
     "thisApp": "Bruges af denne app",
     "allCapabilities": "Alle rettigheder",

@@ -39,7 +39,7 @@ export function BucketsView() {
             <Spinner className="h-8 w-8 text-accent" />
           </div>
         ) : !buckets.length ? (
-          <EmptyState icon="database" title={t("buckets.emptyTitle")} text={t("buckets.emptyText")} />
+          <EmptyState icon="database" title={t("buckets.emptyTitle")} />
         ) : (
           <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(300px,1fr))]">
             {buckets.map((b) => (
@@ -150,7 +150,6 @@ function CreateBucket({ open, onClose, onDone }: { open: boolean; onClose: () =>
     <Modal
       open={open}
       title={t("buckets.new")}
-      description={t("buckets.globalNames")}
       onClose={onClose}
       width={480}
       footer={

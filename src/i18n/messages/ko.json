@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "로그인 · {app}",
     "title": "로그인",
-    "subtitle": "{app}에서 스토리지를 관리하려면",
     "password": "비밀번호",
     "showPassword": "비밀번호 표시",
     "hidePassword": "비밀번호 숨기기",
@@ -70,7 +69,6 @@
       "gray": "회색"
     },
     "style": "스타일",
-    "styleHint": "선택한 색상이 인터페이스를 물들이는 정도입니다.",
     "tonal": "균형",
     "vibrant": "선명",
     "fidelity": "원색 충실",
@@ -80,8 +78,7 @@
     "high": "높음",
     "density": "밀도",
     "default": "기본",
-    "compact": "좁게",
-    "deviceNote": "이 설정은 이 기기에만 저장됩니다."
+    "compact": "좁게"
   },
   "files": {
     "title": "파일",
@@ -169,7 +166,6 @@
     },
     "pathCopied": "경로를 복사했습니다",
     "emptyTitle": "이 폴더는 비어 있습니다",
-    "emptyText": "여기에 파일을 놓거나 업로드를 사용하세요.",
     "noMatches": "‘{query}’와(과) 일치하는 항목이 없습니다",
     "noMatchesHint": "현재 폴더 아래의 파일 이름을 검색합니다.",
     "loadMore": "더 불러오기",
@@ -204,13 +200,11 @@
     "previous": "이전 파일",
     "next": "다음 파일",
     "noPreview": "이 파일 형식은 미리 볼 수 없습니다",
-    "noPreviewHint": "다운로드하거나 세부정보를 여세요.",
     "truncated": "(처음 256KB만 표시)"
   },
   "newFolder": {
     "name": "폴더 이름",
-    "placeholder": "images 또는 nested/path",
-    "hint": "스토리지에는 실제 폴더가 없으므로 빈 ‘{name}/’ 마커를 만듭니다."
+    "placeholder": "images 또는 nested/path"
   },
   "rename": {
     "fileTitle": "파일 이름 바꾸기",
@@ -365,9 +359,7 @@
     "private": "비공개",
     "noCdn": "CDN URL 없음",
     "emptyTitle": "아직 버킷이 없습니다",
-    "emptyText": "버킷을 만들어 파일 업로드를 시작하세요.",
     "s3Only": "버킷 설정과 키에는 B2 네이티브 API가 필요합니다. S3 엔드포인트 재정의가 설정된 동안에는 사용할 수 없습니다.",
-    "globalNames": "버킷 이름은 제공업체 전체에서 고유해야 합니다.",
     "name": "버킷 이름",
     "nameRules": "6–50자: 영문자, 숫자, 하이픈",
     "visibility": "공개 범위",
@@ -377,7 +369,6 @@
     "title": "버킷 설정",
     "needsNative": "버킷 설정은 B2 네이티브 API를 사용합니다. 사용하려면 S3_ENDPOINT 재정의를 제거하세요.",
     "visibility": "공개 범위",
-    "visibilityText": "공개 버킷은 URL이 있는 누구에게나 파일을 제공합니다. 비공개 버킷은 서명된 링크가 필요합니다.",
     "publicBucket": "공개 버킷",
     "publicOn": "URL이 있는 누구나 파일을 다운로드할 수 있습니다.",
     "publicOff": "서명된 링크로만 파일에 접근할 수 있습니다.",
@@ -398,7 +389,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "업로드는 브라우저에서 스토리지로 바로 전송되므로 버킷에서 이 앱의 주소를 허용해야 합니다.",
     "allowed": "{origin}에서 업로드가 허용됩니다.",
     "notAllowed": "{origin}에서의 업로드가 아직 허용되지 않았습니다.",
     "allow": "여기에서 업로드 허용",
@@ -411,7 +401,6 @@
   },
   "lifecycle": {
     "title": "수명 주기 규칙",
-    "text": "지정한 일수가 지나면 파일을 숨기고, 숨겨진 버전이나 이전 버전을 지정한 일수 후에 삭제합니다. 필드를 비워 두면 적용하지 않습니다.",
     "keepLatest": "마지막 버전만 유지",
     "none": "규칙 없음: 모든 파일의 모든 버전이 영구 보관됩니다.",
     "prefix": "파일 이름 접두사",
@@ -442,7 +431,6 @@
   },
   "keys": {
     "title": "애플리케이션 키",
-    "subtitle": "앱과 스크립트용 키입니다. 비밀 키는 만든 직후 한 번만 표시됩니다.",
     "new": "새 키",
     "thisApp": "이 앱에서 사용 중",
     "allCapabilities": "모든 권한",

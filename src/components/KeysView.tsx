@@ -85,7 +85,6 @@ export function KeysView() {
     <div className="flex h-full min-h-0 flex-col">
       <PageHeader
         title={t("keys.title")}
-        subtitle={t("keys.subtitle")}
         actions={
           <Button variant="filled" icon="add" onClick={() => setCreating(true)} disabled={!keys}>
             <span className="max-sm:hidden">{t("keys.new")}</span>

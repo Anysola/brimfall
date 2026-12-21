@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Conectează-te · {app}",
     "title": "Conectează-te",
-    "subtitle": "pentru a-ți gestiona spațiul de stocare cu {app}",
     "password": "Parolă",
     "showPassword": "Afișează parola",
     "hidePassword": "Ascunde parola",
@@ -70,7 +69,6 @@
       "gray": "Gri"
     },
     "style": "Stil de culoare",
-    "styleHint": "Cât de puternic colorează interfața culoarea aleasă.",
     "tonal": "Echilibrat",
     "vibrant": "Viu",
     "fidelity": "Fidel",
@@ -80,8 +78,7 @@
     "high": "Ridicat",
     "density": "Densitate",
     "default": "Implicită",
-    "compact": "Compactă",
-    "deviceNote": "Aceste setări sunt salvate doar pe acest dispozitiv."
+    "compact": "Compactă"
   },
   "files": {
     "title": "Fișiere",
@@ -179,7 +176,6 @@
     },
     "pathCopied": "Cale copiată",
     "emptyTitle": "Acest dosar este gol",
-    "emptyText": "Plasează fișiere aici sau folosește Încarcă.",
     "noMatches": "Nimic nu corespunde cu „{query}”",
     "noMatchesHint": "Căutarea verifică numele fișierelor din dosarul curent.",
     "loadMore": "Încarcă mai multe",
@@ -217,13 +213,11 @@
     "previous": "Fișierul anterior",
     "next": "Fișierul următor",
     "noPreview": "Nu există previzualizare pentru acest tip de fișier",
-    "noPreviewHint": "Descarcă-l sau deschide-i detaliile.",
     "truncated": "(se afișează primii 256 KB)"
   },
   "newFolder": {
     "name": "Numele dosarului",
-    "placeholder": "imagini sau cale/imbricata",
-    "hint": "Stocarea nu are dosare reale: se creează un marcaj gol „{name}/”."
+    "placeholder": "imagini sau cale/imbricata"
   },
   "rename": {
     "fileTitle": "Redenumește fișierul",
@@ -391,9 +385,7 @@
     "private": "Privat",
     "noCdn": "Fără URL CDN",
     "emptyTitle": "Încă nu există bucketuri",
-    "emptyText": "Creează unul pentru a începe să încarci fișiere.",
     "s3Only": "Setările bucketurilor și cheile necesită API-ul nativ B2. Sunt dezactivate cât timp este setat un endpoint S3 alternativ.",
-    "globalNames": "Numele bucketurilor sunt unice la nivelul întregului furnizor.",
     "name": "Numele bucketului",
     "nameRules": "6–50 de caractere: litere, cifre și cratime.",
     "visibility": "Vizibilitate",
@@ -403,7 +395,6 @@
     "title": "Setările bucketului",
     "needsNative": "Setările bucketului folosesc API-ul nativ B2. Elimină suprascrierea S3_ENDPOINT pentru a le activa.",
     "visibility": "Vizibilitate",
-    "visibilityText": "Bucketurile publice servesc fișierele oricui are URL-ul. Cele private necesită linkuri semnate.",
     "publicBucket": "Bucket public",
     "publicOn": "Fișierele pot fi descărcate de oricine are URL-ul.",
     "publicOff": "Fișierele sunt accesibile doar prin linkuri semnate.",
@@ -424,7 +415,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Încărcările merg direct din browser în stocare, așa că bucketul trebuie să permită adresa acestei aplicații.",
     "allowed": "Încărcările sunt permise de la {origin}.",
     "notAllowed": "Încărcările de la {origin} nu sunt încă permise.",
     "allow": "Permite încărcările de aici",
@@ -437,7 +427,6 @@
   },
   "lifecycle": {
     "title": "Reguli de ciclu de viață",
-    "text": "Ascunde fișierele după un număr de zile și șterge versiunile ascunse sau vechi după un număr de zile. Lasă un câmp gol pentru niciodată.",
     "keepLatest": "Păstrează doar ultima versiune",
     "none": "Nicio regulă: fiecare versiune a fiecărui fișier este păstrată pentru totdeauna.",
     "prefix": "Prefixul numelui de fișier",
@@ -470,7 +459,6 @@
   },
   "keys": {
     "title": "Chei de aplicație",
-    "subtitle": "Chei pentru aplicații și scripturi. Secretul este afișat o singură dată, imediat după creare.",
     "new": "Cheie nouă",
     "thisApp": "Folosită de această aplicație",
     "allCapabilities": "Toate permisiunile",

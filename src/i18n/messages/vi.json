@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Đăng nhập · {app}",
     "title": "Đăng nhập",
-    "subtitle": "để quản lý bộ nhớ của bạn bằng {app}",
     "password": "Mật khẩu",
     "showPassword": "Hiện mật khẩu",
     "hidePassword": "Ẩn mật khẩu",
@@ -70,7 +69,6 @@
       "gray": "Xám"
     },
     "style": "Kiểu",
-    "styleHint": "Mức độ màu đã chọn phủ lên giao diện.",
     "tonal": "Cân bằng",
     "vibrant": "Sống động",
     "fidelity": "Trung thực",
@@ -80,8 +78,7 @@
     "high": "Cao",
     "density": "Mật độ",
     "default": "Mặc định",
-    "compact": "Thu gọn",
-    "deviceNote": "Các cài đặt này chỉ được lưu trên thiết bị này."
+    "compact": "Thu gọn"
   },
   "files": {
     "title": "Tệp",
@@ -159,7 +156,6 @@
     },
     "pathCopied": "Đã sao chép đường dẫn",
     "emptyTitle": "Thư mục này trống",
-    "emptyText": "Thả tệp vào đây hoặc dùng nút Tải lên.",
     "noMatches": "Không có kết quả nào cho “{query}”",
     "noMatchesHint": "Tìm kiếm theo tên tệp trong thư mục hiện tại.",
     "loadMore": "Tải thêm",
@@ -191,13 +187,11 @@
     "previous": "Tệp trước",
     "next": "Tệp tiếp theo",
     "noPreview": "Không có bản xem trước cho loại tệp này",
-    "noPreviewHint": "Hãy tải tệp xuống hoặc mở phần chi tiết.",
     "truncated": "(đang hiển thị 256 KB đầu tiên)"
   },
   "newFolder": {
     "name": "Tên thư mục",
-    "placeholder": "images hoặc nested/path",
-    "hint": "Bộ nhớ không có thư mục thật: thao tác này tạo một điểm đánh dấu “{name}/” trống."
+    "placeholder": "images hoặc nested/path"
   },
   "rename": {
     "fileTitle": "Đổi tên tệp",
@@ -339,9 +333,7 @@
     "private": "Riêng tư",
     "noCdn": "Chưa có URL CDN",
     "emptyTitle": "Chưa có bucket nào",
-    "emptyText": "Hãy tạo một bucket để bắt đầu tải tệp lên.",
     "s3Only": "Cài đặt bucket và khóa cần API gốc của B2. Các tính năng này bị tắt khi đang ghi đè điểm cuối S3.",
-    "globalNames": "Tên bucket là duy nhất trên toàn bộ nhà cung cấp.",
     "name": "Tên bucket",
     "nameRules": "6–50 ký tự: chữ cái, chữ số và dấu gạch ngang.",
     "visibility": "Chế độ hiển thị",
@@ -351,7 +343,6 @@
     "title": "Cài đặt bucket",
     "needsNative": "Cài đặt bucket dùng API gốc của B2. Hãy bỏ giá trị ghi đè S3_ENDPOINT để bật.",
     "visibility": "Chế độ hiển thị",
-    "visibilityText": "Bucket công khai phân phối tệp cho bất kỳ ai có URL. Bucket riêng tư cần đường liên kết có chữ ký.",
     "publicBucket": "Bucket công khai",
     "publicOn": "Bất kỳ ai có URL đều có thể tải tệp xuống.",
     "publicOff": "Chỉ có thể truy cập tệp qua đường liên kết có chữ ký.",
@@ -372,7 +363,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Tệp được tải thẳng từ trình duyệt lên bộ nhớ, nên bucket phải cho phép địa chỉ của ứng dụng này.",
     "allowed": "Đã cho phép tải lên từ {origin}.",
     "notAllowed": "Chưa cho phép tải lên từ {origin}.",
     "allow": "Cho phép tải lên từ đây",
@@ -385,7 +375,6 @@
   },
   "lifecycle": {
     "title": "Quy tắc vòng đời",
-    "text": "Ẩn tệp sau một số ngày và xóa các phiên bản đã ẩn hoặc cũ sau một số ngày. Để trống nếu không bao giờ.",
     "keepLatest": "Chỉ giữ phiên bản mới nhất",
     "none": "Không có quy tắc: mọi phiên bản của mọi tệp đều được giữ vĩnh viễn.",
     "prefix": "Tiền tố tên tệp",
@@ -414,7 +403,6 @@
   },
   "keys": {
     "title": "Khóa ứng dụng",
-    "subtitle": "Khóa dành cho ứng dụng và tập lệnh. Mã bí mật chỉ hiển thị một lần, ngay sau khi tạo.",
     "new": "Khóa mới",
     "thisApp": "Ứng dụng này đang dùng",
     "allCapabilities": "Mọi quyền",

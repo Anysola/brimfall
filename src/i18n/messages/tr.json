@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Giriş yap · {app}",
     "title": "Giriş yap",
-    "subtitle": "{app} ile depolamanı yönet",
     "password": "Parola",
     "showPassword": "Parolayı göster",
     "hidePassword": "Parolayı gizle",
@@ -70,7 +69,6 @@
       "gray": "Gri"
     },
     "style": "Renk stili",
-    "styleHint": "Seçilen rengin arayüzü ne kadar güçlü renklendireceği.",
     "tonal": "Dengeli",
     "vibrant": "Canlı",
     "fidelity": "Aslına uygun",
@@ -80,8 +78,7 @@
     "high": "Yüksek",
     "density": "Yoğunluk",
     "default": "Varsayılan",
-    "compact": "Sıkışık",
-    "deviceNote": "Bu ayarlar yalnızca bu cihazda saklanır."
+    "compact": "Sıkışık"
   },
   "files": {
     "title": "Dosyalar",
@@ -169,7 +166,6 @@
     },
     "pathCopied": "Yol kopyalandı",
     "emptyTitle": "Bu klasör boş",
-    "emptyText": "Dosyaları buraya bırak ya da Yükle'yi kullan.",
     "noMatches": "“{query}” ile eşleşen bir şey yok",
     "noMatchesHint": "Arama, geçerli klasörün altındaki dosya adlarına bakar.",
     "loadMore": "Daha fazla yükle",
@@ -204,13 +200,11 @@
     "previous": "Önceki dosya",
     "next": "Sonraki dosya",
     "noPreview": "Bu dosya türü için önizleme yok",
-    "noPreviewHint": "Dosyayı indir veya ayrıntılarını aç.",
     "truncated": "(ilk 256 KB gösteriliyor)"
   },
   "newFolder": {
     "name": "Klasör adı",
-    "placeholder": "resimler veya ic/ice/yol",
-    "hint": "Depolamada gerçek klasör yoktur: bu işlem boş bir “{name}/” işaretçisi oluşturur."
+    "placeholder": "resimler veya ic/ice/yol"
   },
   "rename": {
     "fileTitle": "Dosyayı yeniden adlandır",
@@ -365,9 +359,7 @@
     "private": "Gizli",
     "noCdn": "CDN URL'si yok",
     "emptyTitle": "Henüz bucket yok",
-    "emptyText": "Dosya yüklemeye başlamak için bir tane oluştur.",
     "s3Only": "Bucket ayarları ve anahtarlar B2 yerel API'sini gerektirir. Özel bir S3 uç noktası (S3_ENDPOINT) tanımlıyken kapalıdır.",
-    "globalNames": "Bucket adları sağlayıcının tamamında benzersizdir.",
     "name": "Bucket adı",
     "nameRules": "6–50 karakter: harf, rakam ve tire.",
     "visibility": "Görünürlük",
@@ -377,7 +369,6 @@
     "title": "Bucket ayarları",
     "needsNative": "Bucket ayarları B2 yerel API'sini kullanır. Açmak için S3_ENDPOINT ayarını kaldır.",
     "visibility": "Görünürlük",
-    "visibilityText": "Herkese açık bucket'lar dosyaları URL'ye sahip herkese sunar. Gizli olanlar imzalı bağlantı gerektirir.",
     "publicBucket": "Herkese açık bucket",
     "publicOn": "Dosyalar URL'ye sahip herkes tarafından indirilebilir.",
     "publicOff": "Dosyalara yalnızca imzalı bağlantılarla erişilebilir.",
@@ -398,7 +389,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Yüklemeler tarayıcından doğrudan depolamaya gider, bu yüzden bucket'ın bu uygulamanın adresine izin vermesi gerekir.",
     "allowed": "Yüklemelere izin verilen adres: {origin}",
     "notAllowed": "Bu adresten yüklemelere henüz izin verilmiyor: {origin}",
     "allow": "Buradan yüklemelere izin ver",
@@ -411,7 +401,6 @@
   },
   "lifecycle": {
     "title": "Yaşam döngüsü kuralları",
-    "text": "Dosyaları belirli bir gün sonra gizle, gizli veya eski sürümleri belirli bir gün sonra sil. Hiç uygulanmasın istiyorsan alanı boş bırak.",
     "keepLatest": "Yalnızca son sürümü tut",
     "none": "Kural yok: her dosyanın her sürümü sonsuza kadar saklanır.",
     "prefix": "Dosya adı ön eki",
@@ -442,7 +431,6 @@
   },
   "keys": {
     "title": "Uygulama anahtarları",
-    "subtitle": "Uygulamalar ve betikler için anahtarlar. Gizli anahtar yalnızca bir kez, oluşturulduktan hemen sonra gösterilir.",
     "new": "Yeni anahtar",
     "thisApp": "Bu uygulamada kullanılıyor",
     "allCapabilities": "Tüm yetenekler",

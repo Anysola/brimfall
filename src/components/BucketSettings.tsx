@@ -101,7 +101,7 @@ export function BucketSettings({ bucket }: { bucket: string }) {
     const cdn = account?.cdnUrls[bucket];
     body = (
       <div className="max-w-[960px] space-y-4">
-        <Card icon={isPublic ? "public" : "lock"} title={t("settings.visibility")} subtitle={t("settings.visibilityText")}>
+        <Card icon={isPublic ? "public" : "lock"} title={t("settings.visibility")}>
           <label className="flex cursor-pointer items-center gap-4 rounded-xl bg-panel-2 px-4 py-3 dark:bg-surface-high">
             <div className="min-w-0 flex-1">
               <div className="type-title-medium text-fg">{t("settings.publicBucket")}</div>
@@ -216,7 +216,6 @@ function CorsCard({ rules, saving, onSave }: { rules: CorsRule[]; saving: boolea
     <Card
       icon="swap_horiz"
       title={t("cors.title")}
-      subtitle={t("cors.text")}
       actions={
         <Button
           variant="text"
@@ -327,7 +326,6 @@ function LifecycleCard({ rules, saving, onSave }: { rules: LifecycleRule[]; savi
     <Card
       icon="auto_delete"
       title={t("lifecycle.title")}
-      subtitle={t("lifecycle.text")}
       actions={
         !keepLatest && (
           <Button

@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Logga in · {app}",
     "title": "Logga in",
-    "subtitle": "för att hantera din lagring med {app}",
     "password": "Lösenord",
     "showPassword": "Visa lösenord",
     "hidePassword": "Dölj lösenord",
@@ -70,7 +69,6 @@
       "gray": "Grå"
     },
     "style": "Färgstil",
-    "styleHint": "Hur starkt den valda färgen färgar gränssnittet.",
     "tonal": "Balanserad",
     "vibrant": "Livfull",
     "fidelity": "Trogen",
@@ -80,8 +78,7 @@
     "high": "Hög",
     "density": "Täthet",
     "default": "Standard",
-    "compact": "Kompakt",
-    "deviceNote": "De här inställningarna sparas bara på den här enheten."
+    "compact": "Kompakt"
   },
   "files": {
     "title": "Filer",
@@ -169,7 +166,6 @@
     },
     "pathCopied": "Sökväg kopierad",
     "emptyTitle": "Mappen är tom",
-    "emptyText": "Släpp filer här eller använd Ladda upp.",
     "noMatches": "Inget matchar ”{query}”",
     "noMatchesHint": "Sökningen tittar på filnamn under den aktuella mappen.",
     "loadMore": "Läs in fler",
@@ -204,13 +200,11 @@
     "previous": "Föregående fil",
     "next": "Nästa fil",
     "noPreview": "Ingen förhandsgranskning för den här filtypen",
-    "noPreviewHint": "Ladda ned den eller öppna dess information.",
     "truncated": "(visar de första 256 kB)"
   },
   "newFolder": {
     "name": "Mappnamn",
-    "placeholder": "bilder eller nästlad/sökväg",
-    "hint": "Lagringen har inga riktiga mappar: det här skapar en tom markör ”{name}/”."
+    "placeholder": "bilder eller nästlad/sökväg"
   },
   "rename": {
     "fileTitle": "Byt namn på fil",
@@ -365,9 +359,7 @@
     "private": "Privat",
     "noCdn": "Ingen CDN-URL",
     "emptyTitle": "Inga bucketar än",
-    "emptyText": "Skapa en för att börja ladda upp filer.",
     "s3Only": "Bucketinställningar och nycklar kräver B2:s inbyggda API. De är avstängda medan en åsidosatt S3-slutpunkt är inställd.",
-    "globalNames": "Bucketnamn är unika hos hela leverantören.",
     "name": "Bucketnamn",
     "nameRules": "6–50 tecken: bokstäver, siffror och bindestreck.",
     "visibility": "Synlighet",
@@ -377,7 +369,6 @@
     "title": "Bucketinställningar",
     "needsNative": "Bucketinställningar använder B2:s inbyggda API. Ta bort åsidosättningen S3_ENDPOINT för att aktivera dem.",
     "visibility": "Synlighet",
-    "visibilityText": "Offentliga bucketar visar filer för alla som har URL:en. Privata kräver signerade länkar.",
     "publicBucket": "Offentlig bucket",
     "publicOn": "Filerna kan laddas ned av alla som har URL:en.",
     "publicOff": "Filerna kan bara nås via signerade länkar.",
@@ -398,7 +389,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Uppladdningar går direkt från webbläsaren till lagringen, så bucketen måste tillåta den här appens adress.",
     "allowed": "Uppladdningar tillåts från {origin}.",
     "notAllowed": "Uppladdningar från {origin} tillåts inte än.",
     "allow": "Tillåt uppladdningar härifrån",
@@ -411,7 +401,6 @@
   },
   "lifecycle": {
     "title": "Livscykelregler",
-    "text": "Dölj filer efter ett antal dagar och radera dolda eller gamla versioner efter ett antal dagar. Lämna ett fält tomt för aldrig.",
     "keepLatest": "Behåll bara den senaste versionen",
     "none": "Inga regler: alla versioner av alla filer behålls för alltid.",
     "prefix": "Prefix för filnamn",
@@ -442,7 +431,6 @@
   },
   "keys": {
     "title": "Programnycklar",
-    "subtitle": "Nycklar för appar och skript. En hemlighet visas bara en gång, direkt när den har skapats.",
     "new": "Ny nyckel",
     "thisApp": "Används av den här appen",
     "allCapabilities": "Alla behörigheter",

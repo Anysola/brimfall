@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "登录 · {app}",
     "title": "登录",
-    "subtitle": "使用 {app} 管理您的存储",
     "password": "密码",
     "showPassword": "显示密码",
     "hidePassword": "隐藏密码",
@@ -70,7 +69,6 @@
       "gray": "灰色"
     },
     "style": "风格",
-    "styleHint": "所选颜色对界面的着色程度。",
     "tonal": "均衡",
     "vibrant": "鲜艳",
     "fidelity": "保真",
@@ -80,8 +78,7 @@
     "high": "高",
     "density": "密度",
     "default": "默认",
-    "compact": "紧凑",
-    "deviceNote": "这些设置仅保存在此设备上。"
+    "compact": "紧凑"
   },
   "files": {
     "title": "文件",
@@ -159,7 +156,6 @@
     },
     "pathCopied": "已复制路径",
     "emptyTitle": "此文件夹为空",
-    "emptyText": "将文件拖放到此处，或使用“上传”。",
     "noMatches": "没有与“{query}”匹配的内容",
     "noMatchesHint": "搜索范围为当前文件夹下的文件名。",
     "loadMore": "加载更多",
@@ -191,13 +187,11 @@
     "previous": "上一个文件",
     "next": "下一个文件",
     "noPreview": "此文件类型不支持预览",
-    "noPreviewHint": "请下载文件或查看其详细信息。",
     "truncated": "（仅显示前 256 KB）"
   },
   "newFolder": {
     "name": "文件夹名称",
-    "placeholder": "images 或 nested/path",
-    "hint": "存储中没有真正的文件夹：此操作会创建一个空的“{name}/”标记。"
+    "placeholder": "images 或 nested/path"
   },
   "rename": {
     "fileTitle": "重命名文件",
@@ -339,9 +333,7 @@
     "private": "私有",
     "noCdn": "无 CDN URL",
     "emptyTitle": "还没有存储桶",
-    "emptyText": "创建一个存储桶即可开始上传文件。",
     "s3Only": "存储桶设置和密钥需要 B2 原生 API。设置了 S3 端点覆盖时，这些功能会被关闭。",
-    "globalNames": "存储桶名称在整个服务商范围内唯一。",
     "name": "存储桶名称",
     "nameRules": "6–50 个字符：字母、数字和短划线。",
     "visibility": "可见性",
@@ -351,7 +343,6 @@
     "title": "存储桶设置",
     "needsNative": "存储桶设置使用 B2 原生 API。移除 S3_ENDPOINT 覆盖即可启用。",
     "visibility": "可见性",
-    "visibilityText": "公开存储桶会向任何拥有 URL 的人提供文件。私有存储桶需要签名链接。",
     "publicBucket": "公开存储桶",
     "publicOn": "任何拥有 URL 的人都可以下载文件。",
     "publicOff": "只能通过签名链接访问文件。",
@@ -372,7 +363,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "文件会从浏览器直接上传到存储，因此存储桶必须允许此应用的地址。",
     "allowed": "已允许从 {origin} 上传。",
     "notAllowed": "尚未允许从 {origin} 上传。",
     "allow": "允许从此处上传",
@@ -385,7 +375,6 @@
   },
   "lifecycle": {
     "title": "生命周期规则",
-    "text": "在指定天数后隐藏文件，并在指定天数后删除隐藏的版本或旧版本。留空表示永不执行。",
     "keepLatest": "仅保留最新版本",
     "none": "没有规则：所有文件的所有版本都会永久保留。",
     "prefix": "文件名前缀",
@@ -414,7 +403,6 @@
   },
   "keys": {
     "title": "应用密钥",
-    "subtitle": "供应用和脚本使用的密钥。密钥值仅在创建后显示一次。",
     "new": "新建密钥",
     "thisApp": "此应用正在使用",
     "allCapabilities": "所有权限",

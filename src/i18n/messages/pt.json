@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Entrar · {app}",
     "title": "Entrar",
-    "subtitle": "para gerenciar seu armazenamento com o {app}",
     "password": "Senha",
     "showPassword": "Mostrar senha",
     "hidePassword": "Ocultar senha",
@@ -70,7 +69,6 @@
       "gray": "Cinza"
     },
     "style": "Estilo",
-    "styleHint": "A intensidade com que a cor escolhida tinge a interface.",
     "tonal": "Equilibrado",
     "vibrant": "Vibrante",
     "fidelity": "Fiel",
@@ -80,8 +78,7 @@
     "high": "Alto",
     "density": "Densidade",
     "default": "Padrão",
-    "compact": "Compacta",
-    "deviceNote": "Estas configurações são salvas somente neste dispositivo."
+    "compact": "Compacta"
   },
   "files": {
     "title": "Arquivos",
@@ -179,7 +176,6 @@
     },
     "pathCopied": "Caminho copiado",
     "emptyTitle": "Esta pasta está vazia",
-    "emptyText": "Solte arquivos aqui ou use Enviar.",
     "noMatches": "Nada encontrado para “{query}”",
     "noMatchesHint": "A pesquisa procura nomes de arquivos na pasta atual.",
     "loadMore": "Carregar mais",
@@ -217,13 +213,11 @@
     "previous": "Arquivo anterior",
     "next": "Próximo arquivo",
     "noPreview": "Sem visualização para este tipo de arquivo",
-    "noPreviewHint": "Baixe o arquivo ou abra os detalhes.",
     "truncated": "(mostrando os primeiros 256 KB)"
   },
   "newFolder": {
     "name": "Nome da pasta",
-    "placeholder": "imagens ou caminho/aninhado",
-    "hint": "O armazenamento não tem pastas reais: isto cria um marcador vazio “{name}/”."
+    "placeholder": "imagens ou caminho/aninhado"
   },
   "rename": {
     "fileTitle": "Renomear arquivo",
@@ -391,9 +385,7 @@
     "private": "Privado",
     "noCdn": "Sem URL de CDN",
     "emptyTitle": "Nenhum bucket ainda",
-    "emptyText": "Crie um para começar a enviar arquivos.",
     "s3Only": "As configurações de bucket e as chaves precisam da API nativa do B2. Elas ficam desativadas enquanto houver um endpoint S3 personalizado definido.",
-    "globalNames": "Os nomes de bucket são únicos em todo o provedor.",
     "name": "Nome do bucket",
     "nameRules": "6–50 caracteres: letras, números e hifens.",
     "visibility": "Visibilidade",
@@ -403,7 +395,6 @@
     "title": "Configurações do bucket",
     "needsNative": "As configurações de bucket usam a API nativa do B2. Remova o S3_ENDPOINT personalizado para ativá-las.",
     "visibility": "Visibilidade",
-    "visibilityText": "Buckets públicos servem arquivos a qualquer pessoa que tenha a URL. Os privados exigem links assinados.",
     "publicBucket": "Bucket público",
     "publicOn": "Qualquer pessoa com a URL pode baixar os arquivos.",
     "publicOff": "Os arquivos só podem ser acessados por links assinados.",
@@ -424,7 +415,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Os envios vão direto do navegador para o armazenamento, então o bucket precisa permitir o endereço deste app.",
     "allowed": "Envios permitidos a partir de {origin}.",
     "notAllowed": "Envios a partir de {origin} ainda não são permitidos.",
     "allow": "Permitir envios daqui",
@@ -437,7 +427,6 @@
   },
   "lifecycle": {
     "title": "Regras de ciclo de vida",
-    "text": "Oculte arquivos após um número de dias e exclua versões ocultas ou antigas após um número de dias. Deixe um campo vazio para nunca.",
     "keepLatest": "Manter só a última versão",
     "none": "Nenhuma regra: todas as versões de todos os arquivos são mantidas para sempre.",
     "prefix": "Prefixo do nome do arquivo",
@@ -470,7 +459,6 @@
   },
   "keys": {
     "title": "Chaves de aplicativo",
-    "subtitle": "Chaves para apps e scripts. O segredo é mostrado só uma vez, logo após a criação.",
     "new": "Nova chave",
     "thisApp": "Usada por este app",
     "allCapabilities": "Todas as permissões",

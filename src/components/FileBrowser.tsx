@@ -562,7 +562,7 @@ export function FileBrowser({ bucket }: { bucket: string }) {
           activeSearch ? (
             <EmptyState icon="search_off" title={t("files.noMatches", { query: activeSearch })} text={t("files.noMatchesHint")} />
           ) : (
-            <EmptyState icon="folder_open" title={t("files.emptyTitle")} text={t("files.emptyText")}>
+            <EmptyState icon="folder_open" title={t("files.emptyTitle")}>
               <Button variant="filled" icon="upload" onClick={() => pickFiles(false)}>
                 {t("files.upload")}
               </Button>

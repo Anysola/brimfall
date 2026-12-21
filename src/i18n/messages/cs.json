@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Přihlášení · {app}",
     "title": "Přihlásit se",
-    "subtitle": "a spravovat úložiště pomocí {app}",
     "password": "Heslo",
     "showPassword": "Zobrazit heslo",
     "hidePassword": "Skrýt heslo",
@@ -70,7 +69,6 @@
       "gray": "Šedá"
     },
     "style": "Styl",
-    "styleHint": "Jak výrazně zvolená barva zabarví rozhraní.",
     "tonal": "Vyvážený",
     "vibrant": "Živý",
     "fidelity": "Věrný",
@@ -80,8 +78,7 @@
     "high": "Vysoký",
     "density": "Hustota",
     "default": "Výchozí",
-    "compact": "Kompaktní",
-    "deviceNote": "Tato nastavení se ukládají jen v tomto zařízení."
+    "compact": "Kompaktní"
   },
   "files": {
     "title": "Soubory",
@@ -189,7 +186,6 @@
     },
     "pathCopied": "Cesta zkopírována",
     "emptyTitle": "Tato složka je prázdná",
-    "emptyText": "Přetáhněte sem soubory nebo použijte Nahrát.",
     "noMatches": "Nic neodpovídá „{query}“",
     "noMatchesHint": "Hledání prochází názvy souborů v aktuální složce.",
     "loadMore": "Načíst další",
@@ -230,13 +226,11 @@
     "previous": "Předchozí soubor",
     "next": "Další soubor",
     "noPreview": "Pro tento typ souboru není náhled k dispozici",
-    "noPreviewHint": "Stáhněte ho nebo otevřete jeho podrobnosti.",
     "truncated": "(zobrazeno prvních 256 KB)"
   },
   "newFolder": {
     "name": "Název složky",
-    "placeholder": "obrazky nebo vnorena/cesta",
-    "hint": "Úložiště nemá skutečné složky: vytvoří se prázdná značka „{name}/“."
+    "placeholder": "obrazky nebo vnorena/cesta"
   },
   "rename": {
     "fileTitle": "Přejmenovat soubor",
@@ -417,9 +411,7 @@
     "private": "Soukromý",
     "noCdn": "Bez CDN URL",
     "emptyTitle": "Zatím žádné buckety",
-    "emptyText": "Vytvořte bucket a začněte nahrávat soubory.",
     "s3Only": "Nastavení bucketů a klíče vyžadují nativní API B2. Jsou vypnuté, dokud je nastavené přepsání endpointu S3.",
-    "globalNames": "Názvy bucketů jsou jedinečné v rámci celého poskytovatele.",
     "name": "Název bucketu",
     "nameRules": "6–50 znaků: písmena, číslice a pomlčky.",
     "visibility": "Viditelnost",
@@ -429,7 +421,6 @@
     "title": "Nastavení bucketu",
     "needsNative": "Nastavení bucketu používá nativní API B2. Zapnete ho odebráním přepsání S3_ENDPOINT.",
     "visibility": "Viditelnost",
-    "visibilityText": "Veřejné buckety poskytují soubory komukoli, kdo má URL. Soukromé vyžadují podepsané odkazy.",
     "publicBucket": "Veřejný bucket",
     "publicOn": "Soubory si může stáhnout kdokoli s URL.",
     "publicOff": "Soubory jsou dostupné jen přes podepsané odkazy.",
@@ -450,7 +441,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Nahrávání probíhá přímo z prohlížeče do úložiště, takže bucket musí povolit adresu této aplikace.",
     "allowed": "Nahrávání z {origin} je povoleno.",
     "notAllowed": "Nahrávání z {origin} zatím není povoleno.",
     "allow": "Povolit nahrávání odsud",
@@ -463,7 +453,6 @@
   },
   "lifecycle": {
     "title": "Pravidla životního cyklu",
-    "text": "Skrývejte soubory po určitém počtu dní a mažte skryté nebo staré verze po určitém počtu dní. Prázdné pole znamená nikdy.",
     "keepLatest": "Ponechat jen poslední verzi",
     "none": "Žádná pravidla: všechny verze všech souborů se uchovávají navždy.",
     "prefix": "Předpona názvu souboru",
@@ -498,7 +487,6 @@
   },
   "keys": {
     "title": "Aplikační klíče",
-    "subtitle": "Klíče pro aplikace a skripty. Tajný klíč se zobrazí jen jednou, hned po vytvoření.",
     "new": "Nový klíč",
     "thisApp": "Používá tato aplikace",
     "allCapabilities": "Všechna oprávnění",

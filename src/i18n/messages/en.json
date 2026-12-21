@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Sign in · {app}",
     "title": "Sign in",
-    "subtitle": "Manage your storage with {app}",
     "password": "Password",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
@@ -70,7 +69,6 @@
       "gray": "Gray"
     },
     "style": "Style",
-    "styleHint": "How strongly the chosen color tints the interface.",
     "tonal": "Tonal",
     "vibrant": "Vibrant",
     "fidelity": "Faithful",
@@ -80,8 +78,7 @@
     "high": "High",
     "density": "Density",
     "default": "Default",
-    "compact": "Compact",
-    "deviceNote": "These settings are saved on this device only."
+    "compact": "Compact"
   },
   "files": {
     "title": "Files",
@@ -169,7 +166,6 @@
     },
     "pathCopied": "Path copied",
     "emptyTitle": "This folder is empty",
-    "emptyText": "Drop files here, or use Upload.",
     "noMatches": "Nothing matches “{query}”",
     "noMatchesHint": "Search looks at file names under the current folder.",
     "loadMore": "Load more",
@@ -204,13 +200,11 @@
     "previous": "Previous file",
     "next": "Next file",
     "noPreview": "No preview for this file type",
-    "noPreviewHint": "Download it or open its details.",
     "truncated": "(showing the first 256 KB)"
   },
   "newFolder": {
     "name": "Folder name",
-    "placeholder": "images or nested/path",
-    "hint": "Storage has no real folders: this creates an empty “{name}/” marker."
+    "placeholder": "images or nested/path"
   },
   "rename": {
     "fileTitle": "Rename file",
@@ -365,9 +359,7 @@
     "private": "Private",
     "noCdn": "No CDN URL",
     "emptyTitle": "No buckets yet",
-    "emptyText": "Create one to start uploading files.",
     "s3Only": "Bucket settings and keys need the B2 native API. They’re turned off while an S3 endpoint override is set.",
-    "globalNames": "Bucket names are unique across the whole provider.",
     "name": "Bucket name",
     "nameRules": "6–50 characters: letters, digits and dashes.",
     "visibility": "Visibility",
@@ -377,7 +369,6 @@
     "title": "Bucket settings",
     "needsNative": "Bucket settings use the B2 native API. Remove the S3_ENDPOINT override to turn them on.",
     "visibility": "Visibility",
-    "visibilityText": "Public buckets serve files to anyone who has the URL. Private ones need signed links.",
     "publicBucket": "Public bucket",
     "publicOn": "Files can be downloaded by anyone with the URL.",
     "publicOff": "Files are only reachable through signed links.",
@@ -398,7 +389,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Uploads go straight from your browser to storage, so the bucket must allow this app’s address.",
     "allowed": "Uploads are allowed from {origin}.",
     "notAllowed": "Uploads from {origin} aren’t allowed yet.",
     "allow": "Allow uploads from here",
@@ -411,7 +401,6 @@
   },
   "lifecycle": {
     "title": "Lifecycle rules",
-    "text": "Hide files after a number of days, and delete hidden or old versions after a number of days. Leave a field empty for never.",
     "keepLatest": "Keep only the last version",
     "none": "No rules: every version of every file is kept forever.",
     "prefix": "File name prefix",
@@ -442,7 +431,6 @@
   },
   "keys": {
     "title": "Application keys",
-    "subtitle": "Keys for apps and scripts. A secret is shown only once, right after it’s created.",
     "new": "New key",
     "thisApp": "Used by this app",
     "allCapabilities": "All capabilities",

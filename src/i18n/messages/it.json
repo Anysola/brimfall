@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Accedi · {app}",
     "title": "Accedi",
-    "subtitle": "per gestire il tuo spazio di archiviazione con {app}",
     "password": "Password",
     "showPassword": "Mostra password",
     "hidePassword": "Nascondi password",
@@ -70,7 +69,6 @@
       "gray": "Grigio"
     },
     "style": "Stile",
-    "styleHint": "Quanto il colore scelto tinge l'interfaccia.",
     "tonal": "Bilanciato",
     "vibrant": "Vivace",
     "fidelity": "Fedele",
@@ -80,8 +78,7 @@
     "high": "Alto",
     "density": "Densità",
     "default": "Predefinita",
-    "compact": "Compatta",
-    "deviceNote": "Queste impostazioni vengono salvate solo su questo dispositivo."
+    "compact": "Compatta"
   },
   "files": {
     "title": "File",
@@ -179,7 +176,6 @@
     },
     "pathCopied": "Percorso copiato",
     "emptyTitle": "Questa cartella è vuota",
-    "emptyText": "Trascina qui i file oppure usa Carica.",
     "noMatches": "Nessun risultato per «{query}»",
     "noMatchesHint": "La ricerca esamina i nomi dei file nella cartella corrente.",
     "loadMore": "Carica altro",
@@ -217,13 +213,11 @@
     "previous": "File precedente",
     "next": "File successivo",
     "noPreview": "Nessuna anteprima per questo tipo di file",
-    "noPreviewHint": "Scaricalo o aprine i dettagli.",
     "truncated": "(vengono mostrati i primi 256 KB)"
   },
   "newFolder": {
     "name": "Nome cartella",
-    "placeholder": "images o nested/path",
-    "hint": "Lo spazio di archiviazione non ha cartelle reali: viene creato un indicatore «{name}/» vuoto."
+    "placeholder": "images o nested/path"
   },
   "rename": {
     "fileTitle": "Rinomina file",
@@ -391,9 +385,7 @@
     "private": "Privato",
     "noCdn": "Nessun URL CDN",
     "emptyTitle": "Ancora nessun bucket",
-    "emptyText": "Creane uno per iniziare a caricare file.",
     "s3Only": "Le impostazioni dei bucket e le chiavi richiedono l'API nativa di B2. Sono disattivate mentre è impostato un override dell'endpoint S3.",
-    "globalNames": "I nomi dei bucket sono univoci in tutto il provider.",
     "name": "Nome bucket",
     "nameRules": "6–50 caratteri: lettere, cifre e trattini.",
     "visibility": "Visibilità",
@@ -403,7 +395,6 @@
     "title": "Impostazioni bucket",
     "needsNative": "Le impostazioni dei bucket usano l'API nativa di B2. Rimuovi l'override S3_ENDPOINT per attivarle.",
     "visibility": "Visibilità",
-    "visibilityText": "I bucket pubblici forniscono i file a chiunque abbia l'URL. Quelli privati richiedono link firmati.",
     "publicBucket": "Bucket pubblico",
     "publicOn": "I file possono essere scaricati da chiunque abbia l'URL.",
     "publicOff": "I file sono raggiungibili solo tramite link firmati.",
@@ -424,7 +415,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "I caricamenti vanno direttamente dal browser allo spazio di archiviazione, quindi il bucket deve consentire l'indirizzo di questa app.",
     "allowed": "I caricamenti sono consentiti da {origin}.",
     "notAllowed": "I caricamenti da {origin} non sono ancora consentiti.",
     "allow": "Consenti caricamenti da qui",
@@ -437,7 +427,6 @@
   },
   "lifecycle": {
     "title": "Regole del ciclo di vita",
-    "text": "Nascondi i file dopo un certo numero di giorni ed elimina le versioni nascoste o precedenti dopo un certo numero di giorni. Lascia un campo vuoto per «mai».",
     "keepLatest": "Mantieni solo l'ultima versione",
     "none": "Nessuna regola: ogni versione di ogni file viene conservata per sempre.",
     "prefix": "Prefisso del nome file",
@@ -470,7 +459,6 @@
   },
   "keys": {
     "title": "Chiavi dell'applicazione",
-    "subtitle": "Chiavi per app e script. Il segreto viene mostrato una sola volta, subito dopo la creazione.",
     "new": "Nuova chiave",
     "thisApp": "Usata da questa app",
     "allCapabilities": "Tutte le autorizzazioni",

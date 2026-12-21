@@ -178,7 +178,6 @@ export function PreviewOverlay({
               <FileIcon name={file.name} size={48} />
             </span>
             <h3 className="mt-6 type-title-large">{t("preview.noPreview")}</h3>
-            <p className="mt-2 type-body-medium text-white/70">{t("preview.noPreviewHint")}</p>
             <Button variant="filled" icon="download" className="mt-6" onClick={() => downloadFile(bucket, file.key).catch((e) => toast.error(e))}>
               {t("files.download")}
             </Button>

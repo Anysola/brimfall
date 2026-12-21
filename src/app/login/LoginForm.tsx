@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { Button, Icon, IconButton, TextField } from "@/components/ui";
-import { useBrand, useT } from "@/i18n/client";
+import { useT } from "@/i18n/client";
 import { api, errorText } from "@/lib/client";
 
 /** Only same-origin paths; "/\t/evil.com" and friends resolve to another host. */
@@ -22,7 +22,6 @@ function safeNext(next: string | null): string {
 
 export function LoginForm() {
   const t = useT();
-  const brand = useBrand();
   const params = useSearchParams();
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -53,7 +52,6 @@ export function LoginForm() {
           <div className="mb-8 flex flex-col items-start">
             <Logo size={48} />
             <h1 className="mt-6 type-headline-large">{t("login.title")}</h1>
-            <p className="mt-2 type-body-large text-muted">{t("login.subtitle", { app: brand.name })}</p>
           </div>
 
           {error && (

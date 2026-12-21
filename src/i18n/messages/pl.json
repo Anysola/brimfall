@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Zaloguj się · {app}",
     "title": "Zaloguj się",
-    "subtitle": "aby zarządzać magazynem w {app}",
     "password": "Hasło",
     "showPassword": "Pokaż hasło",
     "hidePassword": "Ukryj hasło",
@@ -70,7 +69,6 @@
       "gray": "Szary"
     },
     "style": "Styl",
-    "styleHint": "Jak mocno wybrany kolor zabarwia interfejs.",
     "tonal": "Zrównoważony",
     "vibrant": "Żywy",
     "fidelity": "Wierny",
@@ -80,8 +78,7 @@
     "high": "Wysoki",
     "density": "Gęstość",
     "default": "Domyślna",
-    "compact": "Kompaktowa",
-    "deviceNote": "Te ustawienia są zapisywane tylko na tym urządzeniu."
+    "compact": "Kompaktowa"
   },
   "files": {
     "title": "Pliki",
@@ -189,7 +186,6 @@
     },
     "pathCopied": "Skopiowano ścieżkę",
     "emptyTitle": "Ten folder jest pusty",
-    "emptyText": "Upuść tu pliki lub użyj opcji Prześlij.",
     "noMatches": "Nic nie pasuje do „{query}”",
     "noMatchesHint": "Wyszukiwanie obejmuje nazwy plików w bieżącym folderze.",
     "loadMore": "Wczytaj więcej",
@@ -230,13 +226,11 @@
     "previous": "Poprzedni plik",
     "next": "Następny plik",
     "noPreview": "Brak podglądu dla tego typu pliku",
-    "noPreviewHint": "Pobierz plik lub otwórz jego szczegóły.",
     "truncated": "(wyświetlono pierwsze 256 KB)"
   },
   "newFolder": {
     "name": "Nazwa folderu",
-    "placeholder": "obrazy lub zagnieżdżona/ścieżka",
-    "hint": "Magazyn nie ma prawdziwych folderów: tworzony jest pusty znacznik „{name}/”."
+    "placeholder": "obrazy lub zagnieżdżona/ścieżka"
   },
   "rename": {
     "fileTitle": "Zmień nazwę pliku",
@@ -417,9 +411,7 @@
     "private": "Prywatny",
     "noCdn": "Brak URL CDN",
     "emptyTitle": "Brak zasobników",
-    "emptyText": "Utwórz zasobnik, aby zacząć przesyłać pliki.",
     "s3Only": "Ustawienia zasobników i klucze wymagają natywnego API B2. Są wyłączone, gdy ustawiony jest własny punkt końcowy S3.",
-    "globalNames": "Nazwy zasobników są unikalne w obrębie całego dostawcy.",
     "name": "Nazwa zasobnika",
     "nameRules": "6–50 znaków: litery, cyfry i myślniki.",
     "visibility": "Widoczność",
@@ -429,7 +421,6 @@
     "title": "Ustawienia zasobnika",
     "needsNative": "Ustawienia zasobnika korzystają z natywnego API B2. Usuń ustawienie S3_ENDPOINT, aby je włączyć.",
     "visibility": "Widoczność",
-    "visibilityText": "Publiczne zasobniki udostępniają pliki każdemu, kto ma URL. Prywatne wymagają linków podpisanych.",
     "publicBucket": "Publiczny zasobnik",
     "publicOn": "Pliki może pobrać każdy, kto ma URL.",
     "publicOff": "Pliki są dostępne tylko przez linki podpisane.",
@@ -450,7 +441,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Pliki są przesyłane bezpośrednio z przeglądarki do magazynu, więc zasobnik musi zezwalać na adres tej aplikacji.",
     "allowed": "Przesyłanie z {origin} jest dozwolone.",
     "notAllowed": "Przesyłanie z {origin} nie jest jeszcze dozwolone.",
     "allow": "Zezwól na przesyłanie stąd",
@@ -463,7 +453,6 @@
   },
   "lifecycle": {
     "title": "Reguły cyklu życia",
-    "text": "Ukrywaj pliki po określonej liczbie dni i usuwaj ukryte lub stare wersje po określonej liczbie dni. Pozostaw pole puste, aby nigdy.",
     "keepLatest": "Zachowuj tylko ostatnią wersję",
     "none": "Brak reguł: każda wersja każdego pliku jest przechowywana na zawsze.",
     "prefix": "Prefiks nazwy pliku",
@@ -498,7 +487,6 @@
   },
   "keys": {
     "title": "Klucze aplikacji",
-    "subtitle": "Klucze dla aplikacji i skryptów. Sekret jest wyświetlany tylko raz, zaraz po utworzeniu.",
     "new": "Nowy klucz",
     "thisApp": "Używany przez tę aplikację",
     "allCapabilities": "Wszystkie uprawnienia",

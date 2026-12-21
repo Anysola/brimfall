@@ -109,7 +109,6 @@ export function NewFolderDialog({
           autoFocus
           surface="dialog"
           placeholder={t("newFolder.placeholder")}
-          supporting={t("newFolder.hint", { name: clean || t("newFolder.name").toLowerCase() })}
         />
       </form>
     </Modal>

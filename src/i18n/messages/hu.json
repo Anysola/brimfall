@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Bejelentkezés · {app}",
     "title": "Bejelentkezés",
-    "subtitle": "a tárhelyed kezeléséhez a(z) {app} alkalmazásban",
     "password": "Jelszó",
     "showPassword": "Jelszó megjelenítése",
     "hidePassword": "Jelszó elrejtése",
@@ -70,7 +69,6 @@
       "gray": "Szürke"
     },
     "style": "Stílus",
-    "styleHint": "Mennyire színezi a választott szín a felületet.",
     "tonal": "Kiegyensúlyozott",
     "vibrant": "Élénk",
     "fidelity": "Hű",
@@ -80,8 +78,7 @@
     "high": "Magas",
     "density": "Sűrűség",
     "default": "Alapértelmezett",
-    "compact": "Kompakt",
-    "deviceNote": "Ezek a beállítások csak ezen az eszközön lesznek mentve."
+    "compact": "Kompakt"
   },
   "files": {
     "title": "Fájlok",
@@ -169,7 +166,6 @@
     },
     "pathCopied": "Elérési út másolva",
     "emptyTitle": "Ez a mappa üres",
-    "emptyText": "Húzz ide fájlokat, vagy használd a Feltöltés gombot.",
     "noMatches": "Nincs találat erre: „{query}”",
     "noMatchesHint": "A keresés az aktuális mappában lévő fájlnevekben keres.",
     "loadMore": "Továbbiak betöltése",
@@ -204,13 +200,11 @@
     "previous": "Előző fájl",
     "next": "Következő fájl",
     "noPreview": "Ehhez a fájltípushoz nincs előnézet",
-    "noPreviewHint": "Töltsd le, vagy nyisd meg a részleteit.",
     "truncated": "(az első 256 KB látható)"
   },
   "newFolder": {
     "name": "Mappa neve",
-    "placeholder": "images vagy nested/path",
-    "hint": "A tárhelyen nincsenek valódi mappák: ez egy üres „{name}/” jelölőt hoz létre."
+    "placeholder": "images vagy nested/path"
   },
   "rename": {
     "fileTitle": "Fájl átnevezése",
@@ -365,9 +359,7 @@
     "private": "Privát",
     "noCdn": "Nincs CDN URL",
     "emptyTitle": "Még nincsenek tárolók",
-    "emptyText": "Hozz létre egyet a fájlfeltöltés megkezdéséhez.",
     "s3Only": "A tárolóbeállításokhoz és a kulcsokhoz a B2 natív API szükséges. Ki vannak kapcsolva, amíg S3-végpont-felülbírálás van beállítva.",
-    "globalNames": "A tárolók nevei a teljes szolgáltatónál egyediek.",
     "name": "Tároló neve",
     "nameRules": "6–50 karakter: betűk, számjegyek és kötőjelek.",
     "visibility": "Láthatóság",
@@ -377,7 +369,6 @@
     "title": "Tárolóbeállítások",
     "needsNative": "A tárolóbeállítások a B2 natív API-t használják. A bekapcsolásukhoz távolítsd el az S3_ENDPOINT felülbírálást.",
     "visibility": "Láthatóság",
-    "visibilityText": "A nyilvános tárolók bárkinek kiszolgálják a fájlokat, akinek megvan az URL. A privátokhoz aláírt linkek kellenek.",
     "publicBucket": "Nyilvános tároló",
     "publicOn": "Az URL birtokában bárki letöltheti a fájlokat.",
     "publicOff": "A fájlok csak aláírt linkeken keresztül érhetők el.",
@@ -398,7 +389,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "A feltöltések közvetlenül a böngésződből jutnak a tárhelyre, ezért a tárolónak engedélyeznie kell ennek az alkalmazásnak a címét.",
     "allowed": "A feltöltés engedélyezett innen: {origin}.",
     "notAllowed": "A feltöltés innen még nem engedélyezett: {origin}.",
     "allow": "Feltöltés engedélyezése innen",
@@ -411,7 +401,6 @@
   },
   "lifecycle": {
     "title": "Életciklus-szabályok",
-    "text": "Fájlok elrejtése adott számú nap után, valamint rejtett vagy régi verziók törlése adott számú nap után. Hagyd üresen a mezőt, ha soha.",
     "keepLatest": "Csak a legutóbbi verzió megtartása",
     "none": "Nincsenek szabályok: minden fájl minden verziója örökre megmarad.",
     "prefix": "Fájlnév-előtag",
@@ -442,7 +431,6 @@
   },
   "keys": {
     "title": "Alkalmazáskulcsok",
-    "subtitle": "Kulcsok alkalmazásokhoz és szkriptekhez. A titkos kulcs csak egyszer, közvetlenül a létrehozás után jelenik meg.",
     "new": "Új kulcs",
     "thisApp": "Ez az alkalmazás használja",
     "allCapabilities": "Minden jogosultság",

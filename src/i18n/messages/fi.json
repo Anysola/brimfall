@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Kirjaudu sisään · {app}",
     "title": "Kirjaudu sisään",
-    "subtitle": "hallitaksesi tallennustilaasi sovelluksella {app}",
     "password": "Salasana",
     "showPassword": "Näytä salasana",
     "hidePassword": "Piilota salasana",
@@ -70,7 +69,6 @@
       "gray": "Harmaa"
     },
     "style": "Tyyli",
-    "styleHint": "Kuinka voimakkaasti valittu väri sävyttää käyttöliittymää.",
     "tonal": "Sävytetty",
     "vibrant": "Eloisa",
     "fidelity": "Uskollinen",
@@ -80,8 +78,7 @@
     "high": "Korkea",
     "density": "Tiheys",
     "default": "Oletus",
-    "compact": "Tiivis",
-    "deviceNote": "Nämä asetukset tallennetaan vain tälle laitteelle."
+    "compact": "Tiivis"
   },
   "files": {
     "title": "Tiedostot",
@@ -169,7 +166,6 @@
     },
     "pathCopied": "Polku kopioitu",
     "emptyTitle": "Tämä kansio on tyhjä",
-    "emptyText": "Pudota tiedostoja tähän tai käytä latauspainiketta.",
     "noMatches": "Haulla ”{query}” ei löytynyt mitään",
     "noMatchesHint": "Haku kohdistuu nykyisen kansion tiedostonimiin.",
     "loadMore": "Lataa lisää",
@@ -204,13 +200,11 @@
     "previous": "Edellinen tiedosto",
     "next": "Seuraava tiedosto",
     "noPreview": "Tälle tiedostotyypille ei ole esikatselua",
-    "noPreviewHint": "Lataa se tai avaa sen tiedot.",
     "truncated": "(näytetään ensimmäiset 256 kt)"
   },
   "newFolder": {
     "name": "Kansion nimi",
-    "placeholder": "kuvat tai sisäkkäinen/polku",
-    "hint": "Tallennustilassa ei ole oikeita kansioita: tämä luo tyhjän ”{name}/”-merkinnän."
+    "placeholder": "kuvat tai sisäkkäinen/polku"
   },
   "rename": {
     "fileTitle": "Nimeä tiedosto uudelleen",
@@ -365,9 +359,7 @@
     "private": "Yksityinen",
     "noCdn": "Ei CDN-URL:ää",
     "emptyTitle": "Ei vielä bucketeja",
-    "emptyText": "Luo bucket, niin voit alkaa ladata tiedostoja.",
     "s3Only": "Bucket-asetukset ja avaimet vaativat B2:n natiivin API:n. Ne ovat pois käytöstä, kun mukautettu S3-päätepiste on asetettu.",
-    "globalNames": "Bucketien nimet ovat yksilöllisiä koko palveluntarjoajan laajuudessa.",
     "name": "Bucketin nimi",
     "nameRules": "6–50 merkkiä: kirjaimia, numeroita ja yhdysmerkkejä.",
     "visibility": "Näkyvyys",
@@ -377,7 +369,6 @@
     "title": "Bucket-asetukset",
     "needsNative": "Bucket-asetukset käyttävät B2:n natiivia API:a. Ota ne käyttöön poistamalla S3_ENDPOINT.",
     "visibility": "Näkyvyys",
-    "visibilityText": "Julkiset bucketit tarjoavat tiedostot kaikille, joilla on URL. Yksityiset vaativat allekirjoitetut linkit.",
     "publicBucket": "Julkinen bucket",
     "publicOn": "Kuka tahansa URL:n tietävä voi ladata tiedostot.",
     "publicOff": "Tiedostoihin pääsee vain allekirjoitetuilla linkeillä.",
@@ -398,7 +389,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Lataukset kulkevat suoraan selaimesta tallennustilaan, joten bucketin on sallittava tämän sovelluksen osoite.",
     "allowed": "Lataukset sallitaan osoitteesta {origin}.",
     "notAllowed": "Latauksia osoitteesta {origin} ei vielä sallita.",
     "allow": "Salli lataukset täältä",
@@ -411,7 +401,6 @@
   },
   "lifecycle": {
     "title": "Elinkaarisäännöt",
-    "text": "Piilota tiedostot ja poista piilotetut tai vanhat versiot, kun valittu määrä päiviä on kulunut. Jätä kenttä tyhjäksi, jos ei koskaan.",
     "keepLatest": "Säilytä vain viimeisin versio",
     "none": "Ei sääntöjä: jokaisen tiedoston kaikki versiot säilytetään ikuisesti.",
     "prefix": "Tiedostonimen etuliite",
@@ -442,7 +431,6 @@
   },
   "keys": {
     "title": "Sovellusavaimet",
-    "subtitle": "Avaimet sovelluksille ja skripteille. Salaisuus näytetään vain kerran, heti luomisen jälkeen.",
     "new": "Uusi avain",
     "thisApp": "Tämän sovelluksen käytössä",
     "allCapabilities": "Kaikki oikeudet",

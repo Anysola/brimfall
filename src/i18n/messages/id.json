@@ -20,7 +20,6 @@
   "login": {
     "pageTitle": "Masuk · {app}",
     "title": "Masuk",
-    "subtitle": "untuk mengelola penyimpanan Anda dengan {app}",
     "password": "Sandi",
     "showPassword": "Tampilkan sandi",
     "hidePassword": "Sembunyikan sandi",
@@ -70,7 +69,6 @@
       "gray": "Abu-abu"
     },
     "style": "Gaya",
-    "styleHint": "Seberapa kuat warna yang dipilih mewarnai antarmuka.",
     "tonal": "Seimbang",
     "vibrant": "Cerah",
     "fidelity": "Akurat",
@@ -80,8 +78,7 @@
     "high": "Tinggi",
     "density": "Kepadatan",
     "default": "Default",
-    "compact": "Ringkas",
-    "deviceNote": "Setelan ini hanya disimpan di perangkat ini."
+    "compact": "Ringkas"
   },
   "files": {
     "title": "File",
@@ -169,7 +166,6 @@
     },
     "pathCopied": "Jalur disalin",
     "emptyTitle": "Folder ini kosong",
-    "emptyText": "Lepaskan file di sini, atau gunakan Unggah.",
     "noMatches": "Tidak ada yang cocok dengan “{query}”",
     "noMatchesHint": "Penelusuran mencari nama file di dalam folder saat ini.",
     "loadMore": "Muat lebih banyak",
@@ -204,13 +200,11 @@
     "previous": "File sebelumnya",
     "next": "File berikutnya",
     "noPreview": "Tidak ada pratinjau untuk jenis file ini",
-    "noPreviewHint": "Download file ini atau buka detailnya.",
     "truncated": "(menampilkan 256 KB pertama)"
   },
   "newFolder": {
     "name": "Nama folder",
-    "placeholder": "images atau nested/path",
-    "hint": "Penyimpanan tidak memiliki folder sungguhan: ini membuat penanda “{name}/” yang kosong."
+    "placeholder": "images atau nested/path"
   },
   "rename": {
     "fileTitle": "Ganti nama file",
@@ -365,9 +359,7 @@
     "private": "Pribadi",
     "noCdn": "Tidak ada URL CDN",
     "emptyTitle": "Belum ada bucket",
-    "emptyText": "Buat bucket untuk mulai mengunggah file.",
     "s3Only": "Setelan bucket dan kunci memerlukan API native B2. Fitur ini nonaktif selama override endpoint S3 diatur.",
-    "globalNames": "Nama bucket unik di seluruh penyedia.",
     "name": "Nama bucket",
     "nameRules": "6–50 karakter: huruf, angka, dan tanda hubung.",
     "visibility": "Visibilitas",
@@ -377,7 +369,6 @@
     "title": "Setelan bucket",
     "needsNative": "Setelan bucket menggunakan API native B2. Hapus override S3_ENDPOINT untuk mengaktifkannya.",
     "visibility": "Visibilitas",
-    "visibilityText": "Bucket publik menyajikan file kepada siapa pun yang memiliki URL-nya. Bucket pribadi memerlukan link bertanda tangan.",
     "publicBucket": "Bucket publik",
     "publicOn": "File dapat didownload oleh siapa pun yang memiliki URL-nya.",
     "publicOff": "File hanya dapat diakses melalui link bertanda tangan.",
@@ -398,7 +389,6 @@
   },
   "cors": {
     "title": "CORS",
-    "text": "Unggahan langsung dikirim dari browser Anda ke penyimpanan, jadi bucket harus mengizinkan alamat aplikasi ini.",
     "allowed": "Unggahan diizinkan dari {origin}.",
     "notAllowed": "Unggahan dari {origin} belum diizinkan.",
     "allow": "Izinkan unggahan dari sini",
@@ -411,7 +401,6 @@
   },
   "lifecycle": {
     "title": "Aturan siklus hidup",
-    "text": "Sembunyikan file setelah beberapa hari, dan hapus versi tersembunyi atau lama setelah beberapa hari. Biarkan kolom kosong untuk tidak pernah.",
     "keepLatest": "Simpan hanya versi terakhir",
     "none": "Tidak ada aturan: setiap versi dari setiap file disimpan selamanya.",
     "prefix": "Awalan nama file",
@@ -442,7 +431,6 @@
   },
   "keys": {
     "title": "Kunci aplikasi",
-    "subtitle": "Kunci untuk aplikasi dan skrip. Rahasia hanya ditampilkan sekali, tepat setelah dibuat.",
     "new": "Kunci baru",
     "thisApp": "Digunakan oleh aplikasi ini",
     "allCapabilities": "Semua kapabilitas",
