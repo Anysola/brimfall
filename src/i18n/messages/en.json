@@ -401,6 +401,7 @@
   },
   "lifecycle": {
     "title": "Lifecycle rules",
+    "text": "Hide files after a number of days, and delete hidden or old versions after a number of days. Leave a field empty for never.",
     "keepLatest": "Keep only the last version",
     "none": "No rules: every version of every file is kept forever.",
     "prefix": "File name prefix",

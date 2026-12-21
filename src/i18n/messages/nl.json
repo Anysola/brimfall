@@ -401,6 +401,7 @@
   },
   "lifecycle": {
     "title": "Levenscyclusregels",
+    "text": "Verberg bestanden na een aantal dagen en verwijder verborgen of oude versies na een aantal dagen. Laat een veld leeg voor nooit.",
     "keepLatest": "Alleen de laatste versie bewaren",
     "none": "Geen regels: elke versie van elk bestand wordt voor altijd bewaard.",
     "prefix": "Voorvoegsel bestandsnaam",

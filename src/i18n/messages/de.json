@@ -401,6 +401,7 @@
   },
   "lifecycle": {
     "title": "Lebenszyklusregeln",
+    "text": "Dateien nach einer Anzahl von Tagen ausblenden und ausgeblendete oder alte Versionen nach einer Anzahl von Tagen löschen. Feld leer lassen für „nie“.",
     "keepLatest": "Nur die letzte Version behalten",
     "none": "Keine Regeln: Jede Version jeder Datei wird für immer behalten.",
     "prefix": "Dateinamenpräfix",

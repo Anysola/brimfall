@@ -401,6 +401,7 @@
   },
   "lifecycle": {
     "title": "Livscykelregler",
+    "text": "Dölj filer efter ett antal dagar och radera dolda eller gamla versioner efter ett antal dagar. Lämna ett fält tomt för aldrig.",
     "keepLatest": "Behåll bara den senaste versionen",
     "none": "Inga regler: alla versioner av alla filer behålls för alltid.",
     "prefix": "Prefix för filnamn",

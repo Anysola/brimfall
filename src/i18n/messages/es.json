@@ -427,6 +427,7 @@
   },
   "lifecycle": {
     "title": "Reglas de ciclo de vida",
+    "text": "Oculta archivos tras unos días y elimina versiones ocultas o antiguas tras unos días. Deja un campo vacío para no hacerlo nunca.",
     "keepLatest": "Conservar solo la última versión",
     "none": "Sin reglas: se conservan para siempre todas las versiones de todos los archivos.",
     "prefix": "Prefijo del nombre de archivo",

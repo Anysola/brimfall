@@ -401,6 +401,7 @@
   },
   "lifecycle": {
     "title": "Yaşam döngüsü kuralları",
+    "text": "Dosyaları belirli bir gün sonra gizle, gizli veya eski sürümleri belirli bir gün sonra sil. Hiç uygulanmasın istiyorsan alanı boş bırak.",
     "keepLatest": "Yalnızca son sürümü tut",
     "none": "Kural yok: her dosyanın her sürümü sonsuza kadar saklanır.",
     "prefix": "Dosya adı ön eki",

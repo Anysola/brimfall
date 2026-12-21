@@ -427,6 +427,7 @@
   },
   "lifecycle": {
     "title": "Regole del ciclo di vita",
+    "text": "Nascondi i file dopo un certo numero di giorni ed elimina le versioni nascoste o precedenti dopo un certo numero di giorni. Lascia un campo vuoto per «mai».",
     "keepLatest": "Mantieni solo l'ultima versione",
     "none": "Nessuna regola: ogni versione di ogni file viene conservata per sempre.",
     "prefix": "Prefisso del nome file",

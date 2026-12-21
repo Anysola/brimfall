@@ -453,6 +453,7 @@
   },
   "lifecycle": {
     "title": "Reguły cyklu życia",
+    "text": "Ukrywaj pliki po określonej liczbie dni i usuwaj ukryte lub stare wersje po określonej liczbie dni. Pozostaw pole puste, aby nigdy.",
     "keepLatest": "Zachowuj tylko ostatnią wersję",
     "none": "Brak reguł: każda wersja każdego pliku jest przechowywana na zawsze.",
     "prefix": "Prefiks nazwy pliku",

@@ -401,6 +401,7 @@
   },
   "lifecycle": {
     "title": "Életciklus-szabályok",
+    "text": "Fájlok elrejtése adott számú nap után, valamint rejtett vagy régi verziók törlése adott számú nap után. Hagyd üresen a mezőt, ha soha.",
     "keepLatest": "Csak a legutóbbi verzió megtartása",
     "none": "Nincsenek szabályok: minden fájl minden verziója örökre megmarad.",
     "prefix": "Fájlnév-előtag",

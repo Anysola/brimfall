@@ -401,6 +401,7 @@
   },
   "lifecycle": {
     "title": "Aturan siklus hidup",
+    "text": "Sembunyikan file setelah beberapa hari, dan hapus versi tersembunyi atau lama setelah beberapa hari. Biarkan kolom kosong untuk tidak pernah.",
     "keepLatest": "Simpan hanya versi terakhir",
     "none": "Tidak ada aturan: setiap versi dari setiap file disimpan selamanya.",
     "prefix": "Awalan nama file",

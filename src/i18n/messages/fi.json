@@ -401,6 +401,7 @@
   },
   "lifecycle": {
     "title": "Elinkaarisäännöt",
+    "text": "Piilota tiedostot ja poista piilotetut tai vanhat versiot, kun valittu määrä päiviä on kulunut. Jätä kenttä tyhjäksi, jos ei koskaan.",
     "keepLatest": "Säilytä vain viimeisin versio",
     "none": "Ei sääntöjä: jokaisen tiedoston kaikki versiot säilytetään ikuisesti.",
     "prefix": "Tiedostonimen etuliite",

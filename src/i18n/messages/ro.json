@@ -427,6 +427,7 @@
   },
   "lifecycle": {
     "title": "Reguli de ciclu de viață",
+    "text": "Ascunde fișierele după un număr de zile și șterge versiunile ascunse sau vechi după un număr de zile. Lasă un câmp gol pentru niciodată.",
     "keepLatest": "Păstrează doar ultima versiune",
     "none": "Nicio regulă: fiecare versiune a fiecărui fișier este păstrată pentru totdeauna.",
     "prefix": "Prefixul numelui de fișier",

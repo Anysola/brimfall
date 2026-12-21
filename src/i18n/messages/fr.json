@@ -427,6 +427,7 @@
   },
   "lifecycle": {
     "title": "Règles de cycle de vie",
+    "text": "Masquez les fichiers après un certain nombre de jours et supprimez les versions masquées ou anciennes après un certain nombre de jours. Laissez un champ vide pour « jamais ».",
     "keepLatest": "Ne garder que la dernière version",
     "none": "Aucune règle : toutes les versions de tous les fichiers sont conservées indéfiniment.",
     "prefix": "Préfixe du nom de fichier",

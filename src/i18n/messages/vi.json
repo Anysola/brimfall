@@ -375,6 +375,7 @@
   },
   "lifecycle": {
     "title": "Quy tắc vòng đời",
+    "text": "Ẩn tệp sau một số ngày và xóa các phiên bản đã ẩn hoặc cũ sau một số ngày. Để trống nếu không bao giờ.",
     "keepLatest": "Chỉ giữ phiên bản mới nhất",
     "none": "Không có quy tắc: mọi phiên bản của mọi tệp đều được giữ vĩnh viễn.",
     "prefix": "Tiền tố tên tệp",

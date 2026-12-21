@@ -401,6 +401,7 @@
   },
   "lifecycle": {
     "title": "Livssyklusregler",
+    "text": "Skjul filer etter et antall dager, og slett skjulte eller gamle versjoner etter et antall dager. La et felt stå tomt for aldri.",
     "keepLatest": "Behold bare siste versjon",
     "none": "Ingen regler: alle versjoner av alle filer beholdes for alltid.",
     "prefix": "Prefiks for filnavn",

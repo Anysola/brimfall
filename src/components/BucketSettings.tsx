@@ -326,6 +326,7 @@ function LifecycleCard({ rules, saving, onSave }: { rules: LifecycleRule[]; savi
     <Card
       icon="auto_delete"
       title={t("lifecycle.title")}
+      subtitle={t("lifecycle.text")}
       actions={
         !keepLatest && (
           <Button

@@ -453,6 +453,7 @@
   },
   "lifecycle": {
     "title": "Pravidla životního cyklu",
+    "text": "Skrývejte soubory po určitém počtu dní a mažte skryté nebo staré verze po určitém počtu dní. Prázdné pole znamená nikdy.",
     "keepLatest": "Ponechat jen poslední verzi",
     "none": "Žádná pravidla: všechny verze všech souborů se uchovávají navždy.",
     "prefix": "Předpona názvu souboru",
